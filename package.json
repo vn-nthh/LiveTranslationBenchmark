@@ -1,0 +1,24 @@
+{
+  "name": "live-translation-benchmark",
+  "version": "1.0.0",
+  "description": "Official instruction-following and live-latency benchmark for real-time speech caption translation models.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "bench": "tsx src/cli.ts bench",
+    "report": "tsx src/cli.ts report",
+    "list": "tsx src/cli.ts list",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "google-auth-library": "^10.6.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.2",
+    "vitest": "^3.1.4"
+  }
+}

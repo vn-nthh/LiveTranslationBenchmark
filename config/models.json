@@ -1,0 +1,74 @@
+[
+  {
+    "id": "gpt-6-luna",
+    "label": "GPT-6 Luna (OpenRouter)",
+    "provider": "openrouter",
+    "model": "openai/gpt-6-luna",
+    "promptMode": "context-json",
+    "temperature": 1.0,
+    "maxTokens": 500,
+    "reasoningEffort": "none",
+    "pricingPerMillion": { "input": 0.1, "output": 0.5 },
+    "color": "#38bdf8"
+  },
+  {
+    "id": "gpt-6-luna-fast",
+    "label": "GPT-6 Luna Fast (OpenRouter)",
+    "provider": "openrouter",
+    "model": "openai/gpt-6-luna",
+    "serviceTier": "fast",
+    "promptMode": "context-json",
+    "temperature": 1.0,
+    "maxTokens": 500,
+    "reasoningEffort": "none",
+    "pricingPerMillion": { "input": 0.2, "output": 1.0 },
+    "color": "#818cf8"
+  },
+  {
+    "id": "haiku-5.5-openrouter",
+    "label": "Claude Haiku 5.5 (OpenRouter)",
+    "provider": "openrouter",
+    "model": "anthropic/claude-haiku-5.5",
+    "promptMode": "context-json",
+    "temperature": 1.0,
+    "maxTokens": 500,
+    "reasoningEffort": "none",
+    "pricingPerMillion": { "input": 0.1, "output": 0.5 },
+    "color": "#fb923c"
+  },
+  {
+    "id": "haiku-5.5-direct",
+    "label": "Claude Haiku 5.5 (Anthropic Direct)",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "promptMode": "context-json",
+    "temperature": 1.0,
+    "maxTokens": 500,
+    "pricingPerMillion": { "input": 0.1, "output": 0.5 },
+    "color": "#f59e0b"
+  },
+  {
+    "id": "gemini-4-hydrogen-conduit",
+    "label": "Gemini 4 Hydrogen (Conduit / low)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "promptMode": "conduit",
+    "temperature": 1.0,
+    "maxTokens": 2048,
+    "thinkingLevel": "low",
+    "pricingPerMillion": { "input": 1.5, "output": 7.5 },
+    "color": "#34d399"
+  },
+  {
+    "id": "gemini-4-hydrogen-context",
+    "label": "Gemini 4 Hydrogen (Context JSON / low)",
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "promptMode": "context-json",
+    "temperature": 1.0,
+    "maxTokens": 2048,
+    "thinkingLevel": "low",
+    "pricingPerMillion": { "input": 1.5, "output": 7.5 },
+    "color": "#10b981"
+  }
+]
