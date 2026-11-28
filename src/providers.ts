@@ -123,7 +123,7 @@ async function callOpenRouter(
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userContent },
       ],
-      temperature: model.temperature,
+      ...(model.temperature !== undefined && { temperature: model.temperature }),
       ...(model.reasoningEffort && { reasoning: { effort: model.reasoningEffort } }),
       max_tokens: model.maxTokens,
       usage: { include: true },
@@ -182,7 +182,7 @@ async function callAnthropic(
     body: JSON.stringify({
       model: model.model,
       max_tokens: model.maxTokens,
-      temperature: model.temperature,
+      ...(model.temperature !== undefined && { temperature: model.temperature }),
       system: systemPrompt,
       messages: [{ role: 'user', content: userContent }],
     }),
@@ -244,7 +244,7 @@ async function callGemini(
       systemInstruction: { parts: [{ text: systemPrompt }] },
       contents: [{ role: 'user', parts: [{ text: userContent }] }],
       generationConfig: {
-        temperature: model.temperature,
+        ...(model.temperature !== undefined && { temperature: model.temperature }),
         topP: 0.95,
         maxOutputTokens: model.maxTokens,
         ...(model.thinkingLevel && { thinkingConfig: { thinkingLevel: model.thinkingLevel } }),

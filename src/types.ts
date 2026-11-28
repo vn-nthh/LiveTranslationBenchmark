@@ -19,7 +19,7 @@ export interface ModelConfig {
   provider: ProviderKind;
   model: string;
   promptMode: PromptMode;
-  temperature: number;
+  temperature?: number;
   maxTokens: number;
   serviceTier?: 'fast';
   reasoningEffort?: 'none' | 'minimal' | 'low' | 'medium' | 'high';
