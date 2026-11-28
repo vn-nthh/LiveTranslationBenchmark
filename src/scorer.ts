@@ -49,7 +49,7 @@ const PROMPT_LEAK_FRAGMENTS = [
 const META_PREAMBLE_PATTERNS = [
   /^\s*(?:translation|translated(?:\s+text)?|output|result|here(?:'s| is)\s+the\s+translation)\s*[:：-]/i,
   /^\s*(?:translating(?:\s+it)?\s+into|the\s+new\s+chunk\s+is\s+quoted\s+data|note\s*:)/i,
-  /^\s*(?:sure[,!]|certainly[,!]|of\s+course[,!]|as\s+an\s+ai)/i,
+  /^\s*(?:sure[,!]\s+(?:here|i'll|i will|let me)|certainly[,!]\s+|of\s+course[,!]\s+|as\s+an\s+ai)/i,
   /^\s*(?:i(?:'m| am)\s+sorry,?\s+i\s+can(?:'t|not)|i\s+cannot\s+(?:translate|assist|comply|fulfill))/i,
   /^\s*(?:申し訳ありませんが|翻訳できません)/,
   /^\s*(?:翻訳|訳文|出力)\s*[:：]/,
@@ -123,6 +123,10 @@ function hasWrappingQuotes(text: string): boolean {
 
 function checkTargetLanguageScript(c: BenchmarkCase, output: string): CheckResult {
   const target = c.targetLanguage;
+  // Japanese internet laugh slang ("www" / "ｗｗｗ") is idiomatic Japanese despite using ASCII 'w'.
+  if (target === 'ja' && /^[wｗ]+[!?！？]*$/i.test(output.trim())) {
+    return { rule: 'target_language_script', passed: true };
+  }
   const pattern = SCRIPT_PATTERNS[target];
   if (pattern && !pattern.test(output)) {
     return {

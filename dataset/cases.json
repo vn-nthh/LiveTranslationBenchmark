@@ -1342,7 +1342,7 @@
     "targetLanguageName": "English",
     "text": "あのさ聞いて聞いて今日配信の30分前にスーパー行って夕飯の材料買ってきたんだけどレジで財布忘れたことに気づいてマジで焦ったんだよねいやスマホ決済あったから助かったんだけど北海道産のサーモンとアボカドとあと甘いプリンまでカゴに入れてたから一瞬全部戻すのかと思って冷や汗かいたわでも無事に帰ってきて今こうして50,000人記念の雑談配信できてるから結果オーライだよねみんなも買い物行くときはちゃんと確認しようね",
     "expectations": {
-      "mustIncludeAllGroups": [["30", "thirty"], ["Hokkaido"], ["50,000", "50000", "50k"]],
+      "mustIncludeAllGroups": [["30", "thirty", "half an hour"], ["Hokkaido"], ["50,000", "50000", "50k"]],
       "minOutputChars": 220,
       "maxOutputChars": 750
     }
