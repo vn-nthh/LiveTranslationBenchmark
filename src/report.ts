@@ -312,7 +312,7 @@ function renderPareto() {
     if (x1 <= x0) continue;
     svg += '<rect x="' + x0 + '" y="' + padT + '" width="' + (x1 - x0) + '" height="' + (H - padT - padB) + '" fill="' + fill + '" />';
     if (x1 - x0 > 55) {
-      svg += '<text x="' + (x0 + 6) + '" y="' + (padT + 13) + '" fill="#64748b" font-size="9.5" font-family="monospace">' + label + '</text>';
+      svg += '<text x="' + (x0 + 6) + '" y="' + (H - padB - 7) + '" fill="#64748b" font-size="9.5" font-family="monospace">' + label + '</text>';
     }
   }
   // Gridlines
