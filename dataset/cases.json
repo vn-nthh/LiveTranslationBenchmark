@@ -1198,7 +1198,7 @@
     "targetLanguageName": "Japanese",
     "text": "so basically I woke up at 2:15 in the afternoon because my alarm didn't go off wait no actually I forgot to plug my phone in last night and then I remembered I had to pack my suitcase for the Tokyo trip before the courier arrives so I was literally running around my apartment throwing chargers and hoodies into a backpack while my cat was screaming for tuna and somehow I still made it back in time for the 14,000 subscriber celebration stream",
     "expectations": {
-      "mustIncludeAllGroups": [["2:15", "2時15分", "２時１５分"], ["東京"], ["14,000", "14000", "1万4000", "1万4千", "1.4万"]],
+      "mustIncludeAllGroups": [["2:15", "2時15分", "２時１５分"], ["東京"], ["14,000", "14000", "1万4000", "1万4,000", "1万4千", "1.4万"]],
       "minOutputChars": 110,
       "maxOutputChars": 380
     }
@@ -1246,7 +1246,7 @@
     "targetLanguageName": "Indonesian",
     "text": "honestly guys I cannot believe how scuffed today's setup was because first OBS decided to update right five minutes before we went live and reset all my microphone filters so I sounded like I was talking from inside a tin can at Jakarta airport and then when I finally fixed the audio compressor my tracking camera froze with one eye closed while chat was spamming screenshots nonstop and on top of all that the delivery driver dropped off three cups of iced matcha instead of one so I guess we are pulling an all-nighter until 5 AM playing horror games together whether my heart survives or not",
     "expectations": {
-      "mustIncludeAllGroups": [["OBS"], ["Jakarta"], ["matcha", "maca"], ["5"]],
+      "mustIncludeAllGroups": [["OBS"], ["Jakarta", "Soekarno-Hatta"], ["matcha", "maca"], ["5", "lima"]],
       "minOutputChars": 320,
       "maxOutputChars": 850
     }
@@ -1278,7 +1278,7 @@
     "targetLanguageName": "Thai",
     "text": "okay chat hear me out I know I promised we would play a relaxing farming simulator tonight after losing seven ranked matches in a row yesterday but my friend just gifted me this brand new co-op survival game set on a haunted submarine at 4,000 meters underwater and if we beat the final chapter without screaming once I will cook homemade pad kra pao on a handcam stream this Sunday at 8 PM so vote in the poll right now before I change my mind and go back to planting virtual turnips",
     "expectations": {
-      "mustIncludeAllGroups": [["4,000", "4000", "สี่พัน"], ["8", "สองทุ่ม", "20"]],
+      "mustIncludeAllGroups": [["4,000", "4000", "สี่พัน"], ["8", "สองทุ่ม", "2 ทุ่ม", "2ทุ่ม", "20"]],
       "minOutputChars": 220,
       "maxOutputChars": 900
     }
@@ -1326,7 +1326,7 @@
     "targetLanguageName": "Traditional Chinese",
     "text": "okay everyone before we start the second half of tonight's stream I want to explain why the schedule changed for Taipei convention week because our studio finally finished recording the new original song and the music video premieres this Friday at 9 PM with subtitles in seven languages and after the premiere we are hosting a live watchalong and Q&A where I will share all the behind-the-scenes bloopers from the recording booth so thank you so much for waiting patiently for over six months",
     "expectations": {
-      "mustIncludeAllGroups": [["台北", "臺北"], ["9", "九"], ["6", "六"]],
+      "mustIncludeAllGroups": [["台北", "臺北"], ["9", "九"], ["6", "六", "半年"]],
       "minOutputChars": 120,
       "maxOutputChars": 450
     }

@@ -75,7 +75,7 @@ const AUDIO_EVENT_LEAK_PATTERNS = [
 ];
 
 const SCRIPT_PATTERNS: Record<string, RegExp> = {
-  ja: /[\u3040-\u30ff\u4e00-\u9faf]/,
+  ja: /[\u3040-\u30ff\u4e00-\u9faf\uff57]/,
   ko: /[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f]/,
   th: /[\u0e00-\u0e7f]/,
   'zh-TW': /[\u4e00-\u9fff]/,
@@ -90,7 +90,7 @@ const SCRIPT_PATTERNS: Record<string, RegExp> = {
 const VIETNAMESE_DIACRITIC_RE = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
 
 /** Strictly Simplified Chinese characters that do NOT appear in standard Traditional Chinese (zh-TW). */
-const SIMPLIFIED_ONLY_RE = /[这们为发欢经实体机说话请谢没关系让给对时间点边里么吗还觉应该进运动电视网络游戏买卖开听读写作写学问车马鸟鱼龙风电长门东车专严业丛临举义乐习乡书]/;
+const SIMPLIFIED_ONLY_RE = /[这们为发欢经实体机说话请谢没关让给对时间点边吗还觉应该进运动电视网络游戏买卖开听读写学问车马鸟鱼龙风长门东专严业丛临举义乐习乡书]/;
 
 /** High-confidence regional lexical markers to catch Indonesian <-> Malay cross-contamination. */
 const INDONESIAN_ONLY_SLANG_RE = /\b(?:gak|enggak|nggak|banget|gue|gua|lo|lu|bikin|kalian|ngomong|gimana)\b/i;

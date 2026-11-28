@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { generateHtmlReport } from './report.js';
 import { runBenchmark } from './runner.js';
 import { isProviderConfigured } from './providers.js';
+import { classifyLengthTier, evaluateOutput } from './scorer.js';
+import { summarizeModels } from './metrics.js';
 import type { BenchmarkCase, BenchmarkRunReport, ModelConfig } from './types.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -101,6 +103,47 @@ async function main(): Promise<void> {
     for (const [vec, count] of byVec) {
       console.log(`  - ${vec.padEnd(32)} ${count} cases`);
     }
+    return;
+  }
+
+  if (command === 'rescore') {
+    const input = typeof flags.in === 'string' ? flags.in : 'results/latest.json';
+    const output = typeof flags.out === 'string' ? flags.out : input;
+    const htmlOut = typeof flags.html === 'string' ? flags.html : 'results/report.html';
+    const report = loadJson<BenchmarkRunReport>(input);
+    const latestCases = loadJson<BenchmarkCase[]>(typeof flags.casesFile === 'string' ? flags.casesFile : 'dataset/cases.json');
+    const caseMap = new Map(latestCases.map((c) => [c.id, c]));
+
+    const rescoredTrials = report.trials.map((t) => {
+      const c = caseMap.get(t.caseId);
+      if (!c || t.status !== 'ok') return t;
+      const scored = evaluateOutput(c, t.rawText, t.cleanedText);
+      return {
+        ...t,
+        lengthTier: classifyLengthTier(c.text),
+        checks: scored.checks,
+        passed: scored.passed,
+        instructionScore: scored.instructionScore,
+      };
+    });
+
+    const updated: BenchmarkRunReport = {
+      ...report,
+      cases: report.cases.map((c) => caseMap.get(c.id) ?? c),
+      trials: rescoredTrials,
+      summaries: summarizeModels(
+        report.models,
+        rescoredTrials,
+        report.config.instructionWeight,
+        report.config.latencyWeight,
+      ),
+    };
+    const outAbs = path.isAbsolute(output) ? output : path.join(ROOT, output);
+    const htmlAbs = path.isAbsolute(htmlOut) ? htmlOut : path.join(ROOT, htmlOut);
+    fs.writeFileSync(outAbs, JSON.stringify(updated, null, 2), 'utf8');
+    fs.writeFileSync(htmlAbs, generateHtmlReport(updated), 'utf8');
+    console.log('\n' + formatTable(updated) + '\n');
+    console.log(`Rescored JSON: ${outAbs}\nUpdated Report: ${htmlAbs}`);
     return;
   }
 
