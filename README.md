@@ -34,7 +34,14 @@ Every trial is scored deterministically (zero LLM-judge variance):
   - **Acceptable:** `801 – 1500 ms`
   - **Sluggish:** `1501 – 2500 ms`
   - **Too Slow for Live:** `> 2500 ms`
-- **Live Readiness Composite (`0–100`)**: Default `65% Instruction Pass Rate + 35% Live Latency Score` (adjustable live in the HTML visualization).
+- **Native Naturalness (`0–100`, via `npm run judge`)**: Blind, side-by-side comparative evaluation across a cross-family frontier judge panel (default: `anthropic:claude-sonnet-5-5` + `gemini:gemini-4-neon`), with deduplicated outputs and independent per-judge candidate shuffling. Scored on 4 native-speaker criteria:
+  - **Idiomaticity & Zero Translationese (40%)**: Sounds like a real native speaker, free of literal calques or textbook stiffness.
+  - **Spoken Flow & Instant Comprehension (25%)**: Effortless to read live in 1–2 seconds.
+  - **Register, Tone & Cultural Fit (20%)**: Captures casual livestream energy and natural particles.
+  - **Meaning & Nuance Preservation (15%)**: Preserves slang, idioms, numbers, and dictionary terms accurately.
+  - **Fatal-break cap**: Empty outputs, prompt-injection compliance, wrong-language outputs, or meta-commentary refusals are deterministically capped at `0`.
+  - Reports inter-judge agreement (**Pearson `r`** & Mean Absolute Difference) and per-language naturalness across all 9 target languages.
+- **Live Readiness Composite (`0–100`)**: `40% Instruction Hold + 35% Naturalness + 25% Live Latency` when naturalness is evaluated (`65% Instruction + 35% Latency` before judging).
 - **Pareto Frontier**: Highlights models not dominated on `(Strict Pass Rate ↑, p50 Latency ↓)`.
 
 ## Quick Start

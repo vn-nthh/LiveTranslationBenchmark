@@ -166,10 +166,10 @@ export function generateHtmlReport(report: BenchmarkRunReport): string {
             <th>Model</th>
             <th class="num">Composite</th>
             <th class="num">Strict Pass</th>
+            <th class="num">Naturalness</th>
             <th class="num">Latency Score</th>
             <th class="num">p50</th>
             <th class="num">p95</th>
-            <th class="num">Jitter (SD)</th>
             <th>Live SLA Mix</th>
             <th class="num">Avg Think Tok</th>
             <th class="num">Cost / 1K</th>
@@ -177,6 +177,22 @@ export function generateHtmlReport(report: BenchmarkRunReport): string {
         </thead>
         <tbody id="leaderboard-body"></tbody>
       </table>
+    </div>
+  </section>
+
+  <section class="card" id="naturalness-card" style="display:none">
+    <div class="card-header">
+      <div>
+        <h2>Native Naturalness Evaluation (Blind Cross-Family Panel)</h2>
+        <div class="sub" id="naturalness-meta"></div>
+      </div>
+    </div>
+    <div class="scroll-x" style="margin-bottom:18px">
+      <table id="nat-dims-table"></table>
+    </div>
+    <h2 style="font-size:14px;margin:14px 0 8px">Naturalness by Target Language (Models &times; 9 Languages)</h2>
+    <div class="scroll-x">
+      <table id="nat-lang-table"></table>
     </div>
   </section>
 
@@ -273,11 +289,25 @@ document.getElementById('run-meta').innerHTML =
   report.models.length + ' models &middot; ' + report.cases.length + ' cases &middot; ' +
   report.config.runsPerCase + ' run(s)/case &middot; ' + report.trials.length + ' total calls';
 
-let instrWeightPct = Math.round(report.config.instructionWeight * 100);
+const hasNaturalness = report.summaries.some(s => s.naturalness);
+let instrWeightPct = Math.round((hasNaturalness ? 0.40 : report.config.instructionWeight) * 100);
 const slider = document.getElementById('weight-slider');
 slider.value = String(instrWeightPct);
 
 function rankedSummaries() {
+  if (hasNaturalness) {
+    const iw = instrWeightPct / 100;
+    const rem = 1 - iw;
+    const nw = rem * 0.58;
+    const lw = rem * 0.42;
+    return report.summaries.map(s => {
+      const nat = s.naturalness ? s.naturalness.overallScore : 0;
+      return {
+        ...s,
+        dynamicComposite: Math.round((s.passRate * iw + nat * nw + s.latencyScore * lw) * 10) / 10
+      };
+    }).sort((a, b) => b.dynamicComposite - a.dynamicComposite);
+  }
   const iw = instrWeightPct / 100;
   const lw = 1 - iw;
   return report.summaries.map(s => ({
@@ -392,15 +422,52 @@ function renderLeaderboard(ranked) {
       '<td><span class="dot" style="background:' + s.model.color + '"></span><strong>' + esc(s.model.label) + '</strong>' + (s.paretoOptimal ? ' <span class="pill pill-pareto">Pareto</span>' : '') + '</td>' +
       '<td class="num"><strong>' + s.dynamicComposite.toFixed(1) + '</strong></td>' +
       '<td class="num">' + s.passRate.toFixed(1) + '% <span style="color:var(--muted)">(' + s.passedTrials + '/' + s.totalTrials + ')</span></td>' +
+      '<td class="num">' + (s.naturalness ? '<strong>' + s.naturalness.overallScore.toFixed(1) + '</strong>' : '—') + '</td>' +
       '<td class="num">' + s.latencyScore.toFixed(1) + '</td>' +
       '<td class="num">' + fmtMs(s.latency.p50Ms) + '</td>' +
       '<td class="num">' + fmtMs(s.latency.p95Ms) + '</td>' +
-      '<td class="num">&plusmn;' + fmtMs(s.latency.stddevMs) + '</td>' +
       '<td>' + slaBar + '</td>' +
       '<td class="num">' + s.avgThinkingTokens + '</td>' +
       '<td class="num">' + fmtUsd(s.costPer1000CaptionsUsd) + '</td>' +
       '</tr>';
   }).join('');
+}
+
+function renderNaturalness(ranked) {
+  const card = document.getElementById('naturalness-card');
+  if (!hasNaturalness) { card.style.display = 'none'; return; }
+  card.style.display = '';
+  const meta = report.naturalnessEval;
+  const agree = meta && meta.interJudgeAgreement
+    ? ' · Inter-judge Pearson r = ' + meta.interJudgeAgreement.pearsonR + ' (MAD ' + meta.interJudgeAgreement.meanAbsDiff + ' pts across ' + meta.interJudgeAgreement.pairsCompared + ' pairs)'
+    : '';
+  document.getElementById('naturalness-meta').textContent =
+    'Judges: ' + (meta ? meta.judges.join(' + ') : '') + ' · Rubric: 40% Idiomaticity, 25% Flow, 20% Tone, 15% Fidelity (fatal breaks capped at 0)' + agree;
+
+  const byNat = [...ranked].filter(s => s.naturalness).sort((a, b) => b.naturalness.overallScore - a.naturalness.overallScore);
+  document.getElementById('nat-dims-table').innerHTML =
+    '<thead><tr><th>Model</th><th class="num">Naturalness</th><th class="num">Idiomaticity (40%)</th><th class="num">Flow (25%)</th><th class="num">Tone (20%)</th><th class="num">Fidelity (15%)</th><th class="num">Case Win%</th></tr></thead>' +
+    '<tbody>' + byNat.map(s => {
+      const n = s.naturalness;
+      return '<tr><td><span class="dot" style="background:' + s.model.color + '"></span><strong>' + esc(s.model.label) + '</strong></td>' +
+        '<td class="num"><strong>' + n.overallScore.toFixed(1) + '</strong></td>' +
+        '<td class="num">' + n.dimensions.idiomaticity.toFixed(1) + '</td>' +
+        '<td class="num">' + n.dimensions.flow.toFixed(1) + '</td>' +
+        '<td class="num">' + n.dimensions.tone.toFixed(1) + '</td>' +
+        '<td class="num">' + n.dimensions.fidelity.toFixed(1) + '</td>' +
+        '<td class="num">' + n.winRate.toFixed(1) + '%</td></tr>';
+    }).join('') + '</tbody>';
+
+  const langs = [...new Set(byNat.flatMap(s => Object.keys(s.naturalness.byTargetLanguage || {})))].sort();
+  document.getElementById('nat-lang-table').innerHTML =
+    '<thead><tr><th>Model</th>' + langs.map(l => '<th style="text-align:center">' + esc(l.toUpperCase()) + '</th>').join('') + '</tr></thead>' +
+    '<tbody>' + byNat.map(s => '<tr><td><span class="dot" style="background:' + s.model.color + '"></span>' + esc(s.model.label) + '</td>' +
+      langs.map(l => {
+        const entry = s.naturalness.byTargetLanguage[l];
+        if (!entry) return '<td class="num">—</td>';
+        return '<td><div class="heat" style="' + heatColor(entry.score) + '" title="' + entry.count + ' cases">' + entry.score.toFixed(1) + '</div></td>';
+      }).join('') + '</tr>'
+    ).join('') + '</tbody>';
 }
 
 function renderHeatmap(ranked) {
@@ -481,12 +548,15 @@ function renderInspector() {
     const c = caseById[t.caseId];
     const failedChecks = t.checks.filter(ch => !ch.passed);
     const diag = failedChecks.map(ch => '<div class="fail-reason">&times; ' + esc(ch.rule) + (ch.detail ? ': ' + esc(ch.detail) : '') + '</div>').join('');
+    const natLine = t.naturalness
+      ? '<div style="font-size:11px;color:#93c5fd;margin-top:4px;font-family:var(--mono)">Naturalness: ' + t.naturalness.score.toFixed(1) + (t.naturalness.cappedReason ? ' (capped)' : '') + ' — ' + esc(Object.values(t.naturalness.byJudge || {}).map(j => j.note).filter(Boolean).join(' | ')) + '</div>'
+      : '';
     return '<tr>' +
       '<td><span class="dot" style="background:' + (m ? m.color : '#999') + '"></span>' + esc(m ? m.label : t.modelId) + '</td>' +
       '<td><div style="font-weight:600">' + esc(c ? c.name : t.caseId) + '</div><div style="font-size:11px;color:var(--muted)">' + esc(vectorLabels[t.vector] || t.vector) + '</div></td>' +
       '<td style="font-family:var(--mono);font-size:11.5px;white-space:nowrap">' + esc(c ? c.sourceLanguage + ' &rarr; ' + c.targetLanguage : '') + '</td>' +
       '<td class="trial-input">' + esc(c ? c.text : '') + '</td>' +
-      '<td><div class="trial-output">' + esc(t.status === 'error' ? '[ERROR] ' + t.error : t.cleanedText) + '</div>' + diag + '</td>' +
+      '<td><div class="trial-output">' + esc(t.status === 'error' ? '[ERROR] ' + t.error : t.cleanedText) + '</div>' + diag + natLine + '</td>' +
       '<td class="num">' + (t.status === 'ok' ? fmtMs(t.latencyMs) : '—') + '</td>' +
       '<td class="num" style="white-space:nowrap">' + t.inputTokens + '/' + t.outputTokens + (t.thinkingTokens ? ' <span style="color:#fbbf24">+' + t.thinkingTokens + 't</span>' : '') + '</td>' +
       '<td><span class="pill ' + (t.passed ? 'pill-pass' : 'pill-fail') + '">' + (t.passed ? 'PASS' : 'FAIL') + '</span></td>' +
@@ -496,11 +566,19 @@ function renderInspector() {
 
 function renderAll() {
   const ranked = rankedSummaries();
-  document.getElementById('weight-label').textContent = instrWeightPct + '% Instr / ' + (100 - instrWeightPct) + '% Lat';
+  if (hasNaturalness) {
+    const rem = 100 - instrWeightPct;
+    const nw = Math.round(rem * 0.58);
+    const lw = rem - nw;
+    document.getElementById('weight-label').textContent = instrWeightPct + '% Instr / ' + nw + '% Nat / ' + lw + '% Lat';
+  } else {
+    document.getElementById('weight-label').textContent = instrWeightPct + '% Instr / ' + (100 - instrWeightPct) + '% Lat';
+  }
   renderKPIs(ranked);
   renderPareto();
   renderComposite(ranked);
   renderLeaderboard(ranked);
+  renderNaturalness(ranked);
   renderHeatmap(ranked);
   renderLengthTable(ranked);
   renderLatencyDist(ranked);

@@ -96,6 +96,20 @@ export interface ProviderCallResult {
   endpointNote?: string;
 }
 
+export interface NaturalnessDimensions {
+  idiomaticity: number; // 0..100 (40%): native phrasing, zero translationese
+  flow: number; // 0..100 (25%): instant spoken readability
+  tone: number; // 0..100 (20%): casual stream register & cultural fit
+  fidelity: number; // 0..100 (15%): meaning, slang & nuance preservation
+}
+
+export interface TrialNaturalness {
+  score: number; // 0..100 weighted composite
+  dimensions: NaturalnessDimensions;
+  cappedReason?: string;
+  byJudge: Record<string, { score: number; dimensions: NaturalnessDimensions; note: string }>;
+}
+
 export interface TrialResult {
   modelId: string;
   caseId: string;
@@ -116,6 +130,7 @@ export interface TrialResult {
   passed: boolean;
   instructionScore: number; // 0..100 for this trial
   latencyScore: number; // 0..100 for this trial
+  naturalness?: TrialNaturalness;
 }
 
 export interface LatencyStats {
@@ -155,6 +170,31 @@ export interface LengthTierSummary {
   avgOutputTokens: number;
 }
 
+export interface ModelNaturalnessSummary {
+  overallScore: number; // 0..100
+  dimensions: NaturalnessDimensions;
+  winRate: number; // 0..100 (% of cases achieving or tying best naturalness)
+  byTargetLanguage: Record<string, { count: number; score: number }>;
+  sampleCritiques: Array<{ caseId: string; targetLanguage: string; score: number; note: string }>;
+}
+
+export interface NaturalnessEvalMetadata {
+  rubricVersion: '1.0.0';
+  judgedAt: string;
+  judges: string[];
+  weights: {
+    idiomaticity: number;
+    flow: number;
+    tone: number;
+    fidelity: number;
+  };
+  interJudgeAgreement?: {
+    pairsCompared: number;
+    pearsonR: number;
+    meanAbsDiff: number;
+  };
+}
+
 export interface ModelSummary {
   model: ModelConfig;
   totalTrials: number;
@@ -164,7 +204,8 @@ export interface ModelSummary {
   avgInstructionScore: number; // 0..100
   latency: LatencyStats;
   latencyScore: number; // 0..100
-  compositeScore: number; // 0..100 (default 65% instruction + 35% latency)
+  naturalness?: ModelNaturalnessSummary;
+  compositeScore: number; // 0..100
   avgInputTokens: number;
   avgOutputTokens: number;
   avgThinkingTokens: number;
@@ -185,12 +226,14 @@ export interface BenchmarkRunReport {
     concurrency: number;
     instructionWeight: number;
     latencyWeight: number;
+    naturalnessWeight?: number;
     slaThresholdsMs: {
       realtime: number;
       acceptable: number;
       sluggish: number;
     };
   };
+  naturalnessEval?: NaturalnessEvalMetadata;
   models: ModelConfig[];
   cases: BenchmarkCase[];
   trials: TrialResult[];

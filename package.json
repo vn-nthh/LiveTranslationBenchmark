@@ -6,6 +6,7 @@
   "private": true,
   "scripts": {
     "bench": "tsx src/cli.ts bench",
+    "judge": "tsx src/cli.ts judge",
     "rescore": "tsx src/cli.ts rescore",
     "merge": "tsx src/cli.ts merge",
     "report": "tsx src/cli.ts report",

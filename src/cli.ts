@@ -6,6 +6,7 @@ import { runBenchmark } from './runner.js';
 import { isProviderConfigured } from './providers.js';
 import { classifyLengthTier, evaluateOutput } from './scorer.js';
 import { summarizeModels } from './metrics.js';
+import { evaluateReportNaturalness, parseJudgeSpec } from './naturalness.js';
 import type { BenchmarkCase, BenchmarkRunReport, ModelConfig } from './types.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -54,14 +55,15 @@ function parseFlags(argv: string[]): Record<string, string | boolean> {
 }
 
 function formatTable(report: BenchmarkRunReport): string {
+  const hasNat = report.summaries.some((s) => s.naturalness !== undefined);
   const header = [
     'Model'.padEnd(38),
     'Comp'.padStart(6),
     'Pass%'.padStart(7),
+    ...(hasNat ? ['Natrl'.padStart(6), 'Win%'.padStart(6)] : []),
     'LatSc'.padStart(6),
     'p50'.padStart(8),
     'p95'.padStart(8),
-    'Think'.padStart(6),
     '$/1K'.padStart(8),
     'Pareto'.padStart(7),
   ].join(' ');
@@ -70,10 +72,13 @@ function formatTable(report: BenchmarkRunReport): string {
     s.model.label.slice(0, 38).padEnd(38),
     s.compositeScore.toFixed(1).padStart(6),
     `${s.passRate.toFixed(1)}%`.padStart(7),
+    ...(hasNat ? [
+      (s.naturalness ? s.naturalness.overallScore.toFixed(1) : '—').padStart(6),
+      (s.naturalness ? `${s.naturalness.winRate.toFixed(0)}%` : '—').padStart(6),
+    ] : []),
     s.latencyScore.toFixed(1).padStart(6),
     `${s.latency.p50Ms}ms`.padStart(8),
     `${s.latency.p95Ms}ms`.padStart(8),
-    String(s.avgThinkingTokens).padStart(6),
     `$${s.costPer1000CaptionsUsd.toFixed(3)}`.padStart(8),
     (s.paretoOptimal ? 'YES' : '').padStart(7),
   ].join(' '));
@@ -103,6 +108,66 @@ async function main(): Promise<void> {
     for (const [vec, count] of byVec) {
       console.log(`  - ${vec.padEnd(32)} ${count} cases`);
     }
+    return;
+  }
+
+  if (command === 'judge') {
+    const input = typeof flags.in === 'string' ? flags.in : 'results/latest.json';
+    const output = typeof flags.out === 'string' ? flags.out : input;
+    const htmlOut = typeof flags.html === 'string' ? flags.html : 'results/report.html';
+    const judgesRaw = typeof flags.judges === 'string'
+      ? flags.judges
+      : 'anthropic:claude-sonnet-5-5,gemini:gemini-4-neon';
+    const judges = judgesRaw.split(',').map((s) => s.trim()).filter(Boolean).map(parseJudgeSpec);
+    const concurrency = Math.max(1, Number(flags.concurrency ?? 6));
+    const timeoutMs = Math.max(15_000, Number(flags.timeout ?? 60_000));
+    const instructionWeight = Number(flags['instruction-weight'] ?? 0.40);
+    const naturalnessWeight = Number(flags['naturalness-weight'] ?? 0.35);
+    const latencyWeight = Number(flags['latency-weight'] ?? 0.25);
+
+    const report = loadJson<BenchmarkRunReport>(input);
+    console.log(`Running blind side-by-side Naturalness Eval: ${judges.map((j) => j.id).join(' + ')} across ${report.cases.length} cases (concurrency=${concurrency})`);
+
+    const judged = await evaluateReportNaturalness(report, judges, {
+      concurrency,
+      timeoutMs,
+      onProgress(done, total, judgeId, caseId) {
+        if (done === total || done % 10 === 0) {
+          console.log(`  [${String(done).padStart(3)}/${total}] ${judgeId.padEnd(32)} ${caseId}`);
+        }
+      },
+    });
+
+    const updated: BenchmarkRunReport = {
+      ...report,
+      config: {
+        ...report.config,
+        instructionWeight,
+        naturalnessWeight,
+        latencyWeight,
+      },
+      naturalnessEval: judged.metadata,
+      trials: judged.trials,
+      summaries: summarizeModels(
+        report.models,
+        judged.trials,
+        instructionWeight,
+        latencyWeight,
+        report.cases,
+        naturalnessWeight,
+      ),
+    };
+
+    const outAbs = path.isAbsolute(output) ? output : path.join(ROOT, output);
+    const htmlAbs = path.isAbsolute(htmlOut) ? htmlOut : path.join(ROOT, htmlOut);
+    fs.writeFileSync(outAbs, JSON.stringify(updated, null, 2), 'utf8');
+    fs.writeFileSync(htmlAbs, generateHtmlReport(updated), 'utf8');
+    console.log('\n' + formatTable(updated) + '\n');
+    if (judged.metadata.interJudgeAgreement) {
+      const a = judged.metadata.interJudgeAgreement;
+      console.log(`Inter-judge agreement (${a.pairsCompared} pairs): Pearson r = ${a.pearsonR}, Mean Abs Diff = ${a.meanAbsDiff} pts`);
+    }
+    console.log(`Judged JSON:  ${outAbs}\nSaved Report: ${htmlAbs}`);
     return;
   }
 
@@ -136,6 +201,8 @@ async function main(): Promise<void> {
         rescoredTrials,
         report.config.instructionWeight,
         report.config.latencyWeight,
+        report.cases.map((c) => caseMap.get(c.id) ?? c),
+        report.config.naturalnessWeight ?? 0,
       ),
     };
     const outAbs = path.isAbsolute(output) ? output : path.join(ROOT, output);
@@ -172,6 +239,8 @@ async function main(): Promise<void> {
         mergedTrials,
         base.config.instructionWeight,
         base.config.latencyWeight,
+        base.cases,
+        base.config.naturalnessWeight ?? 0,
       ),
     };
     const outJson = typeof flags.out === 'string' ? flags.out : 'results/latest.json';

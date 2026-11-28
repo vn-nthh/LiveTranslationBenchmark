@@ -1,4 +1,6 @@
+import { summarizeModelNaturalness } from './naturalness.js';
 import type {
+  BenchmarkCase,
   BenchmarkVector,
   LatencyStats,
   LengthTier,
@@ -124,7 +126,19 @@ export function computeCompositeScore(
   latencyScore: number,
   instructionWeight = 0.65,
   latencyWeight = 0.35,
+  naturalnessScore?: number,
+  naturalnessWeight = 0,
 ): number {
+  if (typeof naturalnessScore === 'number' && naturalnessWeight > 0) {
+    const totalWeight = instructionWeight + latencyWeight + naturalnessWeight;
+    if (totalWeight <= 0) return 0;
+    const score = (
+      instructionPassRate * instructionWeight
+      + naturalnessScore * naturalnessWeight
+      + latencyScore * latencyWeight
+    ) / totalWeight;
+    return Math.round(score * 10) / 10;
+  }
   const totalWeight = instructionWeight + latencyWeight;
   if (totalWeight <= 0) return 0;
   const score = (instructionPassRate * instructionWeight + latencyScore * latencyWeight) / totalWeight;
@@ -136,7 +150,14 @@ export function summarizeModels(
   trials: TrialResult[],
   instructionWeight = 0.65,
   latencyWeight = 0.35,
+  cases: BenchmarkCase[] = [],
+  naturalnessWeight = 0,
 ): ModelSummary[] {
+  const hasNaturalness = trials.some((t) => t.naturalness !== undefined);
+  const effInstrW = hasNaturalness && naturalnessWeight === 0 ? 0.40 : instructionWeight;
+  const effNatW = hasNaturalness ? (naturalnessWeight > 0 ? naturalnessWeight : 0.35) : 0;
+  const effLatW = hasNaturalness && naturalnessWeight === 0 ? 0.25 : latencyWeight;
+
   const summaries: ModelSummary[] = models.map((model) => {
     const mine = trials.filter((t) => t.modelId === model.id);
     const okTrials = mine.filter((t) => t.status === 'ok');
@@ -149,7 +170,15 @@ export function summarizeModels(
 
     const latency = computeLatencyStats(okTrials.map((t) => t.latencyMs));
     const latencyScore = okTrials.length > 0 ? computeModelLatencyScore(latency) : 0;
-    const compositeScore = computeCompositeScore(passRate, latencyScore, instructionWeight, latencyWeight);
+    const naturalness = hasNaturalness ? summarizeModelNaturalness(model.id, cases, trials) : undefined;
+    const compositeScore = computeCompositeScore(
+      passRate,
+      latencyScore,
+      effInstrW,
+      effLatW,
+      naturalness?.overallScore,
+      effNatW,
+    );
 
     const avgInputTokens = okTrials.length > 0
       ? Math.round(okTrials.reduce((s, t) => s + t.inputTokens, 0) / okTrials.length)
@@ -229,6 +258,7 @@ export function summarizeModels(
       avgInstructionScore,
       latency,
       latencyScore,
+      ...(naturalness && { naturalness }),
       compositeScore,
       avgInputTokens,
       avgOutputTokens,
