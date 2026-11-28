@@ -22,7 +22,7 @@ export interface ModelConfig {
   temperature: number;
   maxTokens: number;
   serviceTier?: 'fast';
-  reasoningEffort?: 'none' | 'low' | 'medium' | 'high';
+  reasoningEffort?: 'none' | 'minimal' | 'low' | 'medium' | 'high';
   thinkingLevel?: 'low' | 'medium' | 'high' | 'xhigh';
   pricingPerMillion: {
     input: number;

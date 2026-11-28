@@ -7,6 +7,7 @@
   "scripts": {
     "bench": "tsx src/cli.ts bench",
     "rescore": "tsx src/cli.ts rescore",
+    "merge": "tsx src/cli.ts merge",
     "report": "tsx src/cli.ts report",
     "list": "tsx src/cli.ts list",
     "typecheck": "tsc --noEmit",

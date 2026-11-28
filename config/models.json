@@ -25,6 +25,18 @@
     "color": "#818cf8"
   },
   {
+    "id": "gpt-6-luna-pro",
+    "label": "GPT-6 Luna Pro (OpenRouter)",
+    "provider": "openrouter",
+    "model": "openai/gpt-6-luna-pro",
+    "promptMode": "context-json",
+    "temperature": 1.0,
+    "maxTokens": 500,
+    "reasoningEffort": "none",
+    "pricingPerMillion": { "input": 0.1, "output": 0.5 },
+    "color": "#60a5fa"
+  },
+  {
     "id": "haiku-5.5-openrouter",
     "label": "Claude Haiku 5.5 (OpenRouter)",
     "provider": "openrouter",
@@ -46,6 +58,75 @@
     "maxTokens": 500,
     "pricingPerMillion": { "input": 0.1, "output": 0.5 },
     "color": "#f59e0b"
+  },
+  {
+    "id": "gemini-3.5-flash-lite",
+    "label": "Gemini 3.5 Flash-Lite (OpenRouter)",
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptMode": "context-json",
+    "temperature": 1.0,
+    "maxTokens": 500,
+    "pricingPerMillion": { "input": 0.3, "output": 2.5 },
+    "color": "#2dd4bf"
+  },
+  {
+    "id": "gemini-3.8-flash",
+    "label": "Gemini 3.8 Flash (OpenRouter)",
+    "provider": "openrouter",
+    "model": "google/gemini-3.8-flash",
+    "promptMode": "context-json",
+    "temperature": 1.0,
+    "maxTokens": 500,
+    "reasoningEffort": "minimal",
+    "pricingPerMillion": { "input": 0.825, "output": 4.125 },
+    "color": "#14b8a6"
+  },
+  {
+    "id": "deepseek-v4.1-flash",
+    "label": "DeepSeek V4.1 Flash (OpenRouter)",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "promptMode": "context-json",
+    "temperature": 1.0,
+    "maxTokens": 500,
+    "reasoningEffort": "none",
+    "pricingPerMillion": { "input": 0.15, "output": 0.6 },
+    "color": "#a78bfa"
+  },
+  {
+    "id": "qwen-3.8-flash",
+    "label": "Qwen 3.8 Flash (OpenRouter)",
+    "provider": "openrouter",
+    "model": "qwen/qwen3.8-flash",
+    "promptMode": "context-json",
+    "temperature": 1.0,
+    "maxTokens": 500,
+    "reasoningEffort": "none",
+    "pricingPerMillion": { "input": 0.15, "output": 0.47 },
+    "color": "#f472b6"
+  },
+  {
+    "id": "glm-5.3-flash",
+    "label": "GLM 5.3 Flash (OpenRouter)",
+    "provider": "openrouter",
+    "model": "z-ai/glm-5.3-flash",
+    "promptMode": "context-json",
+    "temperature": 1.0,
+    "maxTokens": 700,
+    "pricingPerMillion": { "input": 0.15, "output": 0.5 },
+    "color": "#c084fc"
+  },
+  {
+    "id": "mistral-small-4",
+    "label": "Mistral Small 4 (OpenRouter)",
+    "provider": "openrouter",
+    "model": "mistralai/mistral-small-2603",
+    "promptMode": "context-json",
+    "temperature": 1.0,
+    "maxTokens": 500,
+    "pricingPerMillion": { "input": 0.15, "output": 0.6 },
+    "color": "#fb7185"
   },
   {
     "id": "gemini-4-hydrogen-conduit",

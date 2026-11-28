@@ -147,6 +147,44 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (command === 'merge') {
+    const inputsRaw = typeof flags.inputs === 'string' ? flags.inputs : '';
+    const files = inputsRaw.split(',').map((s) => s.trim()).filter(Boolean);
+    if (files.length < 2) throw new Error('Pass --inputs file1.json,file2.json');
+    const reports = files.map((f) => loadJson<BenchmarkRunReport>(f));
+    const base = reports[0];
+    const modelMap = new Map<string, ModelConfig>();
+    const trialKey = (modelId: string, caseId: string, runIndex: number) => `${modelId}::${caseId}::${runIndex}`;
+    const trialMap = new Map<string, BenchmarkRunReport['trials'][number]>();
+    for (const r of reports) {
+      for (const m of r.models) modelMap.set(m.id, m);
+      for (const t of r.trials) trialMap.set(trialKey(t.modelId, t.caseId, t.runIndex), t);
+    }
+    const mergedModels = [...modelMap.values()];
+    const mergedTrials = [...trialMap.values()];
+    const merged: BenchmarkRunReport = {
+      ...base,
+      createdAt: new Date().toISOString(),
+      models: mergedModels,
+      trials: mergedTrials,
+      summaries: summarizeModels(
+        mergedModels,
+        mergedTrials,
+        base.config.instructionWeight,
+        base.config.latencyWeight,
+      ),
+    };
+    const outJson = typeof flags.out === 'string' ? flags.out : 'results/latest.json';
+    const outHtml = typeof flags.html === 'string' ? flags.html : 'results/report.html';
+    const jsonAbs = path.isAbsolute(outJson) ? outJson : path.join(ROOT, outJson);
+    const htmlAbs = path.isAbsolute(outHtml) ? outHtml : path.join(ROOT, outHtml);
+    fs.writeFileSync(jsonAbs, JSON.stringify(merged, null, 2), 'utf8');
+    fs.writeFileSync(htmlAbs, generateHtmlReport(merged), 'utf8');
+    console.log('\n' + formatTable(merged) + '\n');
+    console.log(`Merged JSON:  ${jsonAbs}\nSaved Report: ${htmlAbs}`);
+    return;
+  }
+
   if (command === 'report') {
     const input = typeof flags.in === 'string' ? flags.in : 'results/latest.json';
     const output = typeof flags.out === 'string' ? flags.out : 'results/report.html';
