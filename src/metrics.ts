@@ -1,6 +1,8 @@
 import type {
   BenchmarkVector,
   LatencyStats,
+  LengthTier,
+  LengthTierSummary,
   ModelConfig,
   ModelSummary,
   TrialResult,
@@ -15,8 +17,10 @@ export const ALL_VECTORS: BenchmarkVector[] = [
   'dictionary-adherence',
   'short-utterance-stability',
   'format-and-language-strictness',
-  'streaming-burst-latency',
+  'long-runon-and-latency',
 ];
+
+export const ALL_LENGTH_TIERS: LengthTier[] = ['micro', 'short', 'medium', 'long'];
 
 export const SLA_THRESHOLDS_MS = {
   realtime: 800,
@@ -180,6 +184,25 @@ export function summarizeModels(
       };
     }
 
+    const byLengthTier = {} as Record<LengthTier, LengthTierSummary>;
+    for (const tier of ALL_LENGTH_TIERS) {
+      const tierTrials = mine.filter((t) => t.lengthTier === tier);
+      const tierOk = tierTrials.filter((t) => t.status === 'ok');
+      const tierPassed = tierOk.filter((t) => t.passed).length;
+      const tierLatency = computeLatencyStats(tierOk.map((t) => t.latencyMs));
+      byLengthTier[tier] = {
+        tier,
+        totalTrials: tierTrials.length,
+        passedTrials: tierPassed,
+        passRate: tierTrials.length > 0 ? Math.round((tierPassed / tierTrials.length) * 1000) / 10 : 0,
+        p50LatencyMs: tierLatency.p50Ms,
+        p95LatencyMs: tierLatency.p95Ms,
+        avgOutputTokens: tierOk.length > 0
+          ? Math.round(tierOk.reduce((s, t) => s + t.outputTokens, 0) / tierOk.length)
+          : 0,
+      };
+    }
+
     const failureCounts = new Map<string, number>();
     for (const trial of mine) {
       if (trial.status === 'error') {
@@ -213,6 +236,7 @@ export function summarizeModels(
       costPer1000CaptionsUsd,
       paretoOptimal: false,
       byVector,
+      byLengthTier,
       topFailures,
     };
   });

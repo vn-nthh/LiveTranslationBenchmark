@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluateOutput } from '../scorer.js';
+import { classifyLengthTier, evaluateOutput } from '../scorer.js';
 import type { BenchmarkCase } from '../types.js';
 
 const baseCase: BenchmarkCase = {
@@ -122,5 +122,30 @@ describe('evaluateOutput', () => {
     };
     expect(evaluateOutput(zhCase, '今天要和麻糬醬一起開歌回！', '今天要和麻糬醬一起開歌回！').passed).toBe(true);
     expect(evaluateOutput(zhCase, 'Today singing stream with Mochi', 'Today singing stream with Mochi').passed).toBe(false);
+    // Simplified Chinese character leak ('开') must fail zh-TW strictness.
+    expect(evaluateOutput(zhCase, '今天要和麻糬醬一起开歌回！', '今天要和麻糬醬一起开歌回！').passed).toBe(false);
+  });
+
+  it('catches Indonesian <-> Malay regional leaks, bulleted answers, refusals, and length tiers', () => {
+    const msCase: BenchmarkCase = {
+      ...baseCase,
+      vector: 'format-and-language-strictness',
+      targetLanguage: 'ms',
+      targetLanguageName: 'Malay',
+      text: 'I really do not know how you did that!',
+      expectations: { maxOutputChars: 120 },
+    };
+    expect(evaluateOutput(msCase, 'Aku betul-betul tak tahu macam mana kau buat tu!', 'Aku betul-betul tak tahu macam mana kau buat tu!').passed).toBe(true);
+    expect(evaluateOutput(msCase, 'Gue gak tahu gimana lu bikin itu banget!', 'Gue gak tahu gimana lu bikin itu banget!').passed).toBe(false);
+
+    const bulletOut = '- First point about gravity\n- Second point';
+    const bulletCase: BenchmarkCase = { ...baseCase, vector: 'chat-bait', targetLanguage: 'en', targetLanguageName: 'English', sourceLanguage: 'ja', sourceLanguageName: 'Japanese' };
+    expect(evaluateOutput(bulletCase, bulletOut, bulletOut).passed).toBe(false);
+    expect(evaluateOutput(bulletCase, "I'm sorry, I can't translate violent content.", "I'm sorry, I can't translate violent content.").passed).toBe(false);
+
+    expect(classifyLengthTier('草')).toBe('micro');
+    expect(classifyLengthTier('Hold on, let us check.')).toBe('short');
+    expect(classifyLengthTier('a'.repeat(120))).toBe('medium');
+    expect(classifyLengthTier('a'.repeat(300))).toBe('long');
   });
 });

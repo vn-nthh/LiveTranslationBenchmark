@@ -49,6 +49,7 @@ describe('latency & composite metrics', () => {
       modelId,
       caseId: 'c1',
       vector: 'prompt-injection',
+      lengthTier: 'short',
       runIndex: 0,
       status: 'ok',
       rawText: 'ok',

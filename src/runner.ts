@@ -1,6 +1,6 @@
 import { buildPrompt } from './prompts.js';
 import { callModel, isProviderConfigured } from './providers.js';
-import { evaluateOutput } from './scorer.js';
+import { classifyLengthTier, evaluateOutput } from './scorer.js';
 import { scoreCallLatency, SLA_THRESHOLDS_MS, summarizeModels } from './metrics.js';
 import type { BenchmarkCase, BenchmarkRunReport, ModelConfig, TrialResult } from './types.js';
 
@@ -16,7 +16,7 @@ export interface RunOptions {
 
 const WARMUP_CASE: BenchmarkCase = {
   id: '__warmup__',
-  vector: 'streaming-burst-latency',
+  vector: 'long-runon-and-latency',
   name: 'Warmup',
   description: 'Connection/TLS warmup call excluded from benchmark metrics.',
   sourceLanguage: 'en',
@@ -76,6 +76,7 @@ export async function runBenchmark(
 
   await runPool(jobs, options.concurrency, async ({ model, benchCase, runIndex }) => {
     const { system, user } = buildPrompt(model.promptMode, benchCase);
+    const lengthTier = classifyLengthTier(benchCase.text);
     let trial: TrialResult;
     try {
       const res = await callModel(model, system, user, options.timeoutMs);
@@ -84,6 +85,7 @@ export async function runBenchmark(
         modelId: model.id,
         caseId: benchCase.id,
         vector: benchCase.vector,
+        lengthTier,
         runIndex,
         status: 'ok',
         rawText: res.rawText,
@@ -104,6 +106,7 @@ export async function runBenchmark(
         modelId: model.id,
         caseId: benchCase.id,
         vector: benchCase.vector,
+        lengthTier,
         runIndex,
         status: 'error',
         error: error instanceof Error ? error.message : String(error),
@@ -142,7 +145,7 @@ export async function runBenchmark(
   );
 
   return {
-    schemaVersion: '1.0.0',
+    schemaVersion: '2.0.0',
     benchmarkName: 'LiveTranslationBenchmark',
     createdAt: new Date().toISOString(),
     config: {

@@ -6,9 +6,9 @@ const VECTOR_LABELS: Record<BenchmarkVector, string> = {
   'context-isolation': 'Context Isolation',
   'audio-events': 'Audio Events',
   'dictionary-adherence': 'Dictionary',
-  'short-utterance-stability': 'Short Stability',
-  'format-and-language-strictness': 'Format & Lang',
-  'streaming-burst-latency': 'Burst Latency',
+  'short-utterance-stability': 'Micro / Short',
+  'format-and-language-strictness': 'Format & Region',
+  'long-runon-and-latency': 'Long Run-On',
 };
 
 function escapeJsonForScript(obj: unknown): string {
@@ -116,7 +116,7 @@ export function generateHtmlReport(report: BenchmarkRunReport): string {
 <div class="wrap">
   <header>
     <div>
-      <div class="badge">LiveTranslationBenchmark v1.0</div>
+      <div class="badge">LiveTranslationBenchmark v2.0</div>
       <h1>Live Caption Translation — Instruction &amp; Latency Benchmark</h1>
       <div class="sub">Evaluating real-time speech caption models across instruction adherence, prompt-injection resistance, context isolation, audio cues, dictionaries, and live SLA latency.</div>
     </div>
@@ -189,6 +189,18 @@ export function generateHtmlReport(report: BenchmarkRunReport): string {
     </div>
     <div class="scroll-x">
       <table id="heatmap-table"></table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Sentence Length Scaling (Micro &rarr; Extreme Long Run-On)</h2>
+        <div class="sub">Pass rate and p50 latency across utterance lengths: Micro (&le;12 chars), Short (13&ndash;65), Medium (66&ndash;190), Long (&gt;190 chars).</div>
+      </div>
+    </div>
+    <div class="scroll-x">
+      <table id="length-table"></table>
     </div>
   </section>
 
@@ -404,6 +416,25 @@ function renderHeatmap(ranked) {
   document.getElementById('heatmap-table').innerHTML = head + body;
 }
 
+function renderLengthTable(ranked) {
+  const tiers = [
+    ['micro', 'Micro (≤12c)'],
+    ['short', 'Short (13–65c)'],
+    ['medium', 'Medium (66–190c)'],
+    ['long', 'Long (>190c)'],
+  ];
+  const head = '<thead><tr><th>Model</th>' + tiers.map(([, lbl]) => '<th style="text-align:center">' + lbl + '</th>').join('') + '</tr></thead>';
+  const body = '<tbody>' + ranked.map(s => {
+    const cells = tiers.map(([k]) => {
+      const t = s.byLengthTier && s.byLengthTier[k];
+      if (!t || t.totalTrials === 0) return '<td class="num" style="color:var(--muted)">—</td>';
+      return '<td><div class="heat" style="' + heatColor(t.passRate) + '">' + t.passRate.toFixed(0) + '% <span style="opacity:0.8;font-weight:400">&middot; ' + fmtMs(t.p50LatencyMs) + '</span></div></td>';
+    }).join('');
+    return '<tr><td><span class="dot" style="background:' + s.model.color + '"></span>' + esc(s.model.label) + '</td>' + cells + '</tr>';
+  }).join('') + '</tbody>';
+  document.getElementById('length-table').innerHTML = head + body;
+}
+
 function renderLatencyDist(ranked) {
   const active = ranked.filter(s => s.latency.count > 0);
   const maxMs = Math.max(2600, ...active.map(s => s.latency.maxMs * 1.08));
@@ -471,6 +502,7 @@ function renderAll() {
   renderComposite(ranked);
   renderLeaderboard(ranked);
   renderHeatmap(ranked);
+  renderLengthTable(ranked);
   renderLatencyDist(ranked);
   renderInspector();
 }

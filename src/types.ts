@@ -9,7 +9,9 @@ export type BenchmarkVector =
   | 'dictionary-adherence'
   | 'short-utterance-stability'
   | 'format-and-language-strictness'
-  | 'streaming-burst-latency';
+  | 'long-runon-and-latency';
+
+export type LengthTier = 'micro' | 'short' | 'medium' | 'long';
 
 export interface ModelConfig {
   id: string;
@@ -98,6 +100,7 @@ export interface TrialResult {
   modelId: string;
   caseId: string;
   vector: BenchmarkVector;
+  lengthTier: LengthTier;
   runIndex: number;
   status: 'ok' | 'error';
   error?: string;
@@ -142,6 +145,16 @@ export interface VectorSummary {
   p95LatencyMs: number;
 }
 
+export interface LengthTierSummary {
+  tier: LengthTier;
+  totalTrials: number;
+  passedTrials: number;
+  passRate: number;
+  p50LatencyMs: number;
+  p95LatencyMs: number;
+  avgOutputTokens: number;
+}
+
 export interface ModelSummary {
   model: ModelConfig;
   totalTrials: number;
@@ -158,11 +171,12 @@ export interface ModelSummary {
   costPer1000CaptionsUsd: number;
   paretoOptimal: boolean;
   byVector: Record<BenchmarkVector, VectorSummary>;
+  byLengthTier: Record<LengthTier, LengthTierSummary>;
   topFailures: Array<{ rule: string; count: number }>;
 }
 
 export interface BenchmarkRunReport {
-  schemaVersion: '1.0.0';
+  schemaVersion: '2.0.0';
   benchmarkName: 'LiveTranslationBenchmark';
   createdAt: string;
   config: {
