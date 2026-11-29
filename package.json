@@ -10,6 +10,7 @@
     "rescore": "tsx src/cli.ts rescore",
     "merge": "tsx src/cli.ts merge",
     "report": "tsx src/cli.ts report",
+    "showcase": "tsx src/cli.ts showcase",
     "list": "tsx src/cli.ts list",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

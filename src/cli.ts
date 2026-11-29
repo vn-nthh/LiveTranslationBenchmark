@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateHtmlReport } from './report.js';
+import { generateShowcaseHtml } from './showcase.js';
 import { runBenchmark } from './runner.js';
 import { isProviderConfigured } from './providers.js';
 import { classifyLengthTier, evaluateOutput } from './scorer.js';
@@ -80,7 +81,7 @@ function formatTable(report: BenchmarkRunReport): string {
     `${s.latency.p50Ms}ms`.padStart(8),
     `${s.latency.p95Ms}ms`.padStart(8),
     `$${s.costPer1000CaptionsUsd.toFixed(3)}`.padStart(8),
-    (s.paretoOptimal ? 'YES' : '').padStart(7),
+    (s.disqualified ? 'DQ ≥2s' : s.paretoOptimal ? 'YES' : '').padStart(7),
   ].join(' '));
   return [header, sep, ...rows].join('\n');
 }
@@ -251,6 +252,17 @@ async function main(): Promise<void> {
     fs.writeFileSync(htmlAbs, generateHtmlReport(merged), 'utf8');
     console.log('\n' + formatTable(merged) + '\n');
     console.log(`Merged JSON:  ${jsonAbs}\nSaved Report: ${htmlAbs}`);
+    return;
+  }
+
+  if (command === 'showcase') {
+    const input = typeof flags.in === 'string' ? flags.in : 'results/latest.json';
+    const output = typeof flags.out === 'string' ? flags.out : 'docs/index.html';
+    const report = loadJson<BenchmarkRunReport>(input);
+    const outAbs = path.isAbsolute(output) ? output : path.join(ROOT, output);
+    fs.mkdirSync(path.dirname(outAbs), { recursive: true });
+    fs.writeFileSync(outAbs, generateShowcaseHtml(report), 'utf8');
+    console.log(`Generated showcase page: ${outAbs}`);
     return;
   }
 

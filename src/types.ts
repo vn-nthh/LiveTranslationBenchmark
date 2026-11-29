@@ -211,6 +211,8 @@ export interface ModelSummary {
   avgThinkingTokens: number;
   costPer1000CaptionsUsd: number;
   paretoOptimal: boolean;
+  disqualified: boolean;
+  disqualifiedReason?: string;
   byVector: Record<BenchmarkVector, VectorSummary>;
   byLengthTier: Record<LengthTier, LengthTierSummary>;
   topFailures: Array<{ rule: string; count: number }>;
@@ -227,6 +229,7 @@ export interface BenchmarkRunReport {
     instructionWeight: number;
     latencyWeight: number;
     naturalnessWeight?: number;
+    maxMedianLatencyMs?: number;
     slaThresholdsMs: {
       realtime: number;
       acceptable: number;

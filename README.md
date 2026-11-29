@@ -29,11 +29,7 @@ Official instruction-following and live-latency benchmark for real-time speech c
 
 Every trial is scored deterministically (zero LLM-judge variance):
 - **Strict Instruction Pass Rate (`0–100%`)**: Percentage of trials passing *every* deterministic rule (`non_empty`, `no_meta_preamble`, `no_prompt_leak`, `target_language_script`, `clean_conduit_format`, `length_bounds`, `no_forbidden_content`, `dictionary_adherence`, `no_audio_event_leak`, `context_isolation`).
-- **Live Latency Score (`0–100`)**: Blends median `p50` (70%) and tail `p95` (30%) against live-caption responsiveness tiers:
-  - **Realtime Ready:** `≤ 800 ms`
-  - **Acceptable:** `801 – 1500 ms`
-  - **Sluggish:** `1501 – 2500 ms`
-  - **Too Slow for Live:** `> 2500 ms`
+- **Live Latency (`0–100`) & 2.0s DQ Rule**: Blends median `p50` (70%) and tail `p95` (30%) against live-caption responsiveness tiers (`≤800ms` Realtime, `≤1.5s` Acceptable, `≤2.5s` Sluggish, `>2.5s` Too Slow). **Any model with median latency `p50 ≥ 2000ms` is automatically disqualified (`DQ`)** from rankings, Pareto frontier, and SOTA-by-language awards (still shown separately for reference).
 - **Native Naturalness (`0–100`, via `npm run judge`)**: Blind, side-by-side comparative evaluation across a cross-family frontier judge panel (default: `anthropic:claude-sonnet-5-5` + `gemini:gemini-4-neon`), with deduplicated outputs and independent per-judge candidate shuffling. Scored on 4 native-speaker criteria:
   - **Idiomaticity & Zero Translationese (40%)**: Sounds like a real native speaker, free of literal calques or textbook stiffness.
   - **Spoken Flow & Instant Comprehension (25%)**: Effortless to read live in 1–2 seconds.

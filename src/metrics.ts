@@ -30,6 +30,9 @@ export const SLA_THRESHOLDS_MS = {
   sluggish: 2500,
 } as const;
 
+/** Models with median (p50) latency >= 2000ms are disqualified from live-caption eligibility. */
+export const MAX_LIVE_MEDIAN_LATENCY_MS = 2000;
+
 export function percentile(sortedValues: number[], p: number): number {
   if (sortedValues.length === 0) return 0;
   if (sortedValues.length === 1) return sortedValues[0];
@@ -249,6 +252,11 @@ export function summarizeModels(
       .slice(0, 5)
       .map(([rule, count]) => ({ rule, count }));
 
+    const disqualified = latency.count > 0 && latency.p50Ms >= MAX_LIVE_MEDIAN_LATENCY_MS;
+    const disqualifiedReason = disqualified
+      ? `Median latency p50 (${latency.p50Ms}ms) >= ${MAX_LIVE_MEDIAN_LATENCY_MS}ms live cutoff`
+      : undefined;
+
     return {
       model,
       totalTrials: mine.length,
@@ -265,17 +273,20 @@ export function summarizeModels(
       avgThinkingTokens,
       costPer1000CaptionsUsd,
       paretoOptimal: false,
+      disqualified,
+      ...(disqualifiedReason && { disqualifiedReason }),
       byVector,
       byLengthTier,
       topFailures,
     };
   });
 
-  // Compute Pareto frontier on (maximize passRate, minimize p50Ms).
+  // Compute Pareto frontier on (maximize passRate, minimize p50Ms) among eligible (non-DQ) models only.
   for (const candidate of summaries) {
-    if (candidate.latency.count === 0) continue;
+    if (candidate.latency.count === 0 || candidate.disqualified) continue;
     const dominated = summaries.some((other) => (
       other.model.id !== candidate.model.id
+      && !other.disqualified
       && other.latency.count > 0
       && other.passRate >= candidate.passRate
       && other.latency.p50Ms <= candidate.latency.p50Ms
@@ -284,5 +295,6 @@ export function summarizeModels(
     candidate.paretoOptimal = !dominated;
   }
 
-  return summaries.sort((a, b) => b.compositeScore - a.compositeScore);
+  // Eligible models always rank above disqualified models.
+  return summaries.sort((a, b) => Number(a.disqualified) - Number(b.disqualified) || b.compositeScore - a.compositeScore);
 }

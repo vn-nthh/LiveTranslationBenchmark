@@ -418,8 +418,8 @@ function renderLeaderboard(ranked) {
       '<div style="width:' + (b.acceptable / tot * 100) + '%;background:#38bdf8"></div>' +
       '<div style="width:' + (b.sluggish / tot * 100) + '%;background:#fbbf24"></div>' +
       '<div style="width:' + (b.tooSlow / tot * 100) + '%;background:#f87171"></div></div>';
-    return '<tr>' +
-      '<td><span class="dot" style="background:' + s.model.color + '"></span><strong>' + esc(s.model.label) + '</strong>' + (s.paretoOptimal ? ' <span class="pill pill-pareto">Pareto</span>' : '') + '</td>' +
+    return '<tr' + (s.disqualified ? ' style="opacity:0.55"' : '') + '>' +
+      '<td><span class="dot" style="background:' + s.model.color + '"></span><strong>' + esc(s.model.label) + '</strong>' + (s.disqualified ? ' <span class="pill pill-fail">DQ &ge;2s</span>' : s.paretoOptimal ? ' <span class="pill pill-pareto">Pareto</span>' : '') + '</td>' +
       '<td class="num"><strong>' + s.dynamicComposite.toFixed(1) + '</strong></td>' +
       '<td class="num">' + s.passRate.toFixed(1) + '% <span style="color:var(--muted)">(' + s.passedTrials + '/' + s.totalTrials + ')</span></td>' +
       '<td class="num">' + (s.naturalness ? '<strong>' + s.naturalness.overallScore.toFixed(1) + '</strong>' : '—') + '</td>' +

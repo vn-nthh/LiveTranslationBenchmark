@@ -65,21 +65,26 @@ describe('latency & composite metrics', () => {
       latencyScore: scoreCallLatency(latencyMs),
     });
 
-    const models = [mkModel('fast-accurate'), mkModel('slow-perfect'), mkModel('slow-weak')];
+    const models = [mkModel('fast-accurate'), mkModel('mid-perfect'), mkModel('slow-dq')];
     const trials: TrialResult[] = [
       mkTrial('fast-accurate', true, 600),
       mkTrial('fast-accurate', false, 600), // 50% @ 600ms (Pareto: fastest)
-      mkTrial('slow-perfect', true, 2000),
-      mkTrial('slow-perfect', true, 2000), // 100% @ 2000ms (Pareto: most accurate)
-      mkTrial('slow-weak', true, 2200),
-      mkTrial('slow-weak', false, 2200), // 50% @ 2200ms (dominated by both)
+      mkTrial('mid-perfect', true, 1600),
+      mkTrial('mid-perfect', true, 1600), // 100% @ 1600ms (Pareto: most accurate eligible)
+      mkTrial('slow-dq', true, 2200),
+      mkTrial('slow-dq', true, 2200), // 100% @ 2200ms -> DQ (>= 2000ms)
     ];
 
     const summaries = summarizeModels(models, trials, 0.65, 0.35);
     const byId = Object.fromEntries(summaries.map((s) => [s.model.id, s]));
     expect(byId['fast-accurate'].paretoOptimal).toBe(true);
-    expect(byId['slow-perfect'].paretoOptimal).toBe(true);
-    expect(byId['slow-weak'].paretoOptimal).toBe(false);
-    expect(computeCompositeScore(100, computeModelLatencyScore(byId['slow-perfect'].latency))).toBeGreaterThan(70);
+    expect(byId['fast-accurate'].disqualified).toBe(false);
+    expect(byId['mid-perfect'].paretoOptimal).toBe(true);
+    expect(byId['mid-perfect'].disqualified).toBe(false);
+    expect(byId['slow-dq'].disqualified).toBe(true);
+    expect(byId['slow-dq'].paretoOptimal).toBe(false);
+    // Disqualified models always sort after eligible models.
+    expect(summaries[summaries.length - 1].model.id).toBe('slow-dq');
+    expect(computeCompositeScore(100, computeModelLatencyScore(byId['mid-perfect'].latency))).toBeGreaterThan(70);
   });
 });
