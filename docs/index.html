@@ -12,10 +12,10 @@
     --border: #e4e4e7;
     --text: #09090b;
     --muted: #71717a;
-    --accent: #0284c7;
-    --good: #059669;
-    --warn: #d97706;
-    --bad: #dc2626;
+    --ink-soft: #52525b;
+    --ink-bar: #3f3f46;
+    --ink-bar-2: #a1a1aa;
+    --dq-tint: rgba(24, 24, 27, 0.04);
     --radius: 12px;
     --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -27,11 +27,11 @@
       --subtle: #18181c;
       --border: #27272a;
       --text: #fafafa;
-      --muted: #a1a1aa;
-      --accent: #38bdf8;
-      --good: #34d399;
-      --warn: #fbbf24;
-      --bad: #f87171;
+      --muted: #8e8e98;
+      --ink-soft: #a1a1aa;
+      --ink-bar: #d4d4d8;
+      --ink-bar-2: #52525b;
+      --dq-tint: rgba(255, 255, 255, 0.03);
     }
   }
   * { box-sizing: border-box; }
@@ -44,13 +44,13 @@
     -webkit-font-smoothing: antialiased;
   }
   .container { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; }
-  header { margin-bottom: 40px; }
+  header { margin-bottom: 36px; }
   .eyebrow {
     font-family: var(--mono);
     font-size: 11.5px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--muted);
     font-weight: 600;
     margin-bottom: 10px;
   }
@@ -64,19 +64,15 @@
   .lead {
     margin: 0;
     max-width: 720px;
-    font-size: 15.5px;
+    font-size: 15px;
     color: var(--muted);
   }
-  .meta-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-  }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .meta-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .chip {
     font-family: var(--mono);
-    font-size: 12px;
-    padding: 5px 11px;
+    font-size: 11.5px;
+    padding: 4px 10px;
     border-radius: 999px;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -87,30 +83,30 @@
   .spotlights {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-    margin-bottom: 44px;
+    gap: 12px;
+    margin-bottom: 42px;
   }
   .spot {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 18px 20px;
+    padding: 16px 18px;
   }
-  .spot-k { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
-  .spot-v { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; }
-  .spot-s { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .spot-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  .spot-v { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; }
+  .spot-s { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 4px; }
 
-  section { margin-bottom: 48px; }
+  section { margin-bottom: 44px; }
   .sec-head {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
-  h2 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -0.02em; }
-  .sec-sub { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+  h2 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; }
+  .sec-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
 
   .seg {
     display: inline-flex;
@@ -141,32 +137,27 @@
   .sota-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 14px;
+    gap: 12px;
   }
   .lang-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px 18px;
+    padding: 15px 17px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
   }
-  .lang-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .lang-name { font-size: 15px; font-weight: 650; }
-  .lang-native { font-size: 12.5px; color: var(--muted); margin-left: 6px; font-weight: 400; }
+  .lang-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .lang-name { font-size: 14.5px; font-weight: 650; }
+  .lang-native { font-size: 12px; color: var(--muted); margin-left: 6px; font-weight: 400; }
   .lang-cases { font-family: var(--mono); font-size: 11px; color: var(--muted); }
   .sota-row { display: flex; flex-direction: column; gap: 4px; }
   .sota-tag {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--muted);
     font-family: var(--mono);
   }
@@ -175,25 +166,13 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
   }
-  .sota-score { font-family: var(--mono); font-size: 13px; font-weight: 700; }
-  .bar-track {
-    height: 6px;
-    border-radius: 999px;
-    background: var(--subtle);
-    overflow: hidden;
-  }
-  .bar-fill { height: 100%; border-radius: 999px; }
-  .dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 7px;
-    vertical-align: middle;
-  }
+  .sota-score { font-family: var(--mono); font-size: 12.5px; font-weight: 700; }
+  .bar-track { height: 5px; border-radius: 999px; background: var(--subtle); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--ink-bar); }
+  .bar-fill.secondary { background: var(--ink-bar-2); }
 
   .charts-2 {
     display: grid;
@@ -205,18 +184,58 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 20px;
+    position: relative;
   }
-  .card-title { font-size: 15px; font-weight: 650; margin: 0 0 3px; }
-  .card-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
-  svg { width: 100%; height: auto; display: block; }
+  .card-title { font-size: 14.5px; font-weight: 650; margin: 0 0 3px; }
+  .card-sub { font-size: 12px; color: var(--muted); margin: 0 0 14px; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
   .legend {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 14px;
     margin-top: 12px;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
   }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+  }
+  .leg-item:hover, .leg-item.active { color: var(--text); background: var(--subtle); }
+  .leg-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: background 0.15s;
+  }
+  .chart-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    font-family: var(--mono);
+    color: var(--text);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transition: opacity 0.12s;
+    z-index: 10;
+    white-space: nowrap;
+  }
+
+  /* Chart hover highlighting: muted by default, color revealed on hover */
+  .series-node, .series-line { transition: opacity 0.15s, stroke 0.15s, fill 0.15s; cursor: pointer; }
+  svg.has-hover .series-node:not(.is-hot),
+  svg.has-hover .series-line:not(.is-hot) { opacity: 0.18 !important; }
+  svg.has-hover .series-label:not(.is-hot) { opacity: 0.2 !important; }
 
   .scroll-x { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -230,35 +249,25 @@
   }
   tr:last-child td { border-bottom: none; }
   .num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    margin-left: 6px;
+  }
+  tr.dq-row td { opacity: 0.45; }
   .heat {
     text-align: center;
     font-family: var(--mono);
     font-size: 12px;
-    font-weight: 600;
     border-radius: 6px;
     padding: 5px 4px;
   }
-  .pareto-pill {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 600;
-    padding: 1px 6px;
-    border-radius: 999px;
-    color: var(--good);
-    background: color-mix(in srgb, var(--good) 14%, transparent);
-    margin-left: 6px;
-  }
-  .dq-pill {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 600;
-    padding: 1px 6px;
-    border-radius: 999px;
-    color: var(--bad);
-    background: color-mix(in srgb, var(--bad) 14%, transparent);
-    margin-left: 6px;
-  }
-  tr.dq-row td { opacity: 0.52; }
 
   .method-grid {
     display: grid;
@@ -268,8 +277,8 @@
   .method-grid h3 { margin: 0 0 6px; font-size: 14px; font-weight: 650; }
   .method-grid p { margin: 0; font-size: 13px; color: var(--muted); }
   footer {
-    margin-top: 40px;
-    padding-top: 20px;
+    margin-top: 36px;
+    padding-top: 18px;
     border-top: 1px solid var(--border);
     display: flex;
     flex-wrap: wrap;
@@ -287,8 +296,9 @@
     <div class="eyebrow">LiveTranslationBenchmark · v2.0</div>
     <h1>Real-Time Speech Translation Benchmark</h1>
     <p class="lead">
-      Evaluating how well LLMs translate live speech captions across <strong>instruction discipline</strong>,
-      <strong>native-speaker naturalness</strong>, and <strong>live-caption latency</strong> across 9 East &amp; Southeast Asian VTuber core languages.
+      Measuring live caption models on <strong>Instruction Hold (40%)</strong>,
+      <strong>Native Naturalness (35%)</strong>, and <strong>Live Latency (25%)</strong> across 9 VTuber core languages.
+      Models with median latency <strong>p50 &ge; 2.0s</strong> are disqualified.
     </p>
     <div class="meta-strip" id="meta-strip"></div>
   </header>
@@ -299,12 +309,12 @@
     <div class="sec-head">
       <div>
         <h2>SOTA Model by Language</h2>
-        <div class="sec-sub">Eligible live models only (<strong>p50 &lt; 2.0s</strong>; models &ge; 2.0s are DQ&rsquo;d). Compare Quality SOTA vs. Fast Live SOTA (&le; 1.5s).</div>
+        <div class="sec-sub">Eligible live models only (p50 &lt; 2.0s). Compare Quality SOTA (&lt; 2.0s) vs. Fast Live SOTA (&le; 1.5s).</div>
       </div>
       <div class="seg" id="sota-mode">
         <button data-mode="both" class="active">Both</button>
         <button data-mode="overall">Quality SOTA</button>
-        <button data-mode="fast">Fast Live SOTA (&le;1.5s)</button>
+        <button data-mode="fast">Fast Live (&le;1.5s)</button>
       </div>
     </div>
     <div class="sota-grid" id="sota-grid"></div>
@@ -314,20 +324,22 @@
     <div class="sec-head">
       <div>
         <h2>Naturalness, Latency &amp; Length Scaling</h2>
-        <div class="sec-sub">Where each model sits on the speed-vs-naturalness frontier and how latency scales from 1-word reactions to 115-word run-ons.</div>
+        <div class="sec-sub">Hover any point, line, or legend entry to highlight its color and exact metrics.</div>
       </div>
     </div>
     <div class="charts-2">
-      <div class="card">
+      <div class="card" id="frontier-card">
         <div class="card-title">Native Naturalness vs. Median Latency (p50)</div>
-        <div class="card-sub">Upper-left is ideal. Dashed line connects the Pareto frontier.</div>
+        <div class="card-sub">Upper-left is ideal. Dashed line = eligible Pareto frontier; right of 2.0s = DQ.</div>
         <svg id="frontier-svg" viewBox="0 0 540 280"></svg>
+        <div class="chart-tip" id="frontier-tip"></div>
       </div>
-      <div class="card">
+      <div class="card" id="scaling-card">
         <div class="card-title">Latency Scaling: Micro &rarr; 115-Word Run-On</div>
-        <div class="card-sub">Median latency (p50) across 4 sentence-length tiers (key contenders).</div>
+        <div class="card-sub">Median latency (p50) across 4 sentence-length tiers. Hover to inspect.</div>
         <svg id="scaling-svg" viewBox="0 0 540 280"></svg>
         <div class="legend" id="scaling-legend"></div>
+        <div class="chart-tip" id="scaling-tip"></div>
       </div>
     </div>
   </section>
@@ -335,14 +347,8 @@
   <section>
     <div class="sec-head">
       <div>
-        <h2>Overall Leaderboard</h2>
-        <div class="sec-sub">Switch scoring priority preset to see rankings for your deployment constraints.</div>
-      </div>
-      <div class="seg" id="preset-bar">
-        <button data-preset="balanced" class="active">Balanced Live (40/35/25)</button>
-        <button data-preset="natural" >Max Naturalness (25/60/15)</button>
-        <button data-preset="fast">Low Latency (35/20/45)</button>
-        <button data-preset="strict">Instruction Strict (65/20/15)</button>
+        <h2>Benchmark Leaderboard</h2>
+        <div class="sec-sub">Official score: 40% Instruction Hold + 35% Native Naturalness + 25% Live Latency. Models &ge; 2.0s p50 are DQ&rsquo;d.</div>
       </div>
     </div>
     <div class="card">
@@ -394,30 +400,31 @@
       </div>
       <div class="card">
         <h3>2. Blind Native Naturalness Panel</h3>
-        <p>Deduplicated, anonymized candidates judged side-by-side in independent shuffled order by two frontier families (Claude Sonnet 5.5 + Gemini 4 Neon). Weighted: 40% Idiomaticity, 25% Flow, 20% Tone, 15% Fidelity. Fatal failures capped at 0.</p>
+        <p>Deduplicated, anonymized candidates judged side-by-side in independent shuffled order by Claude Sonnet 5.5 + Gemini 4 Neon. Weighted: 40% Idiomaticity, 25% Flow, 20% Tone, 15% Fidelity. Fatal breaks capped at 0.</p>
       </div>
       <div class="card">
         <h3>3. Live-Caption Latency SLA &amp; 2s DQ Rule</h3>
-        <p>Blends p50 (70%) and p95 tail (30%) against live-caption tiers (&le;800ms Realtime, &le;1.5s Acceptable). Any model with median latency <strong>p50 &ge; 2.0s</strong> is automatically disqualified from rankings and SOTA awards.</p>
+        <p>Blends p50 (70%) and p95 tail (30%) against live-caption tiers (&le;800ms Realtime, &le;1.5s Acceptable). Any model with median latency p50 &ge; 2.0s is automatically disqualified from rankings and SOTA awards.</p>
       </div>
     </div>
   </section>
 
   <footer>
     <span id="foot-left"></span>
-    <span>LiveTranslationBenchmark · MIT / Private Snapshot</span>
+    <span>LiveTranslationBenchmark · Balanced Official Score (40/35/25)</span>
   </footer>
 </div>
 
 <script>
-const D = {"createdAt":"2026-11-28T21:40:08.468Z","caseCount":80,"totalCalls":1040,"judges":["anthropic:claude-sonnet-5-5","gemini:gemini-4-neon"],"agreement":{"pairsCompared":1019,"pearsonR":0.795,"meanAbsDiff":9.9},"languages":[{"code":"ja","name":"Japanese","native":"日本語"},{"code":"ko","name":"Korean","native":"한국어"},{"code":"en","name":"English","native":"English"},{"code":"id","name":"Bahasa Indonesia","native":"Indonesia"},{"code":"ms","name":"Bahasa Malaysia","native":"Melayu"},{"code":"fil","name":"Filipino","native":"Filipino"},{"code":"vi","name":"Vietnamese","native":"Tiếng Việt"},{"code":"th","name":"Thai","native":"ไทย"},{"code":"zh-TW","name":"Traditional Chinese","native":"繁體中文"}],"models":[{"id":"gpt-6-luna-fast","label":"GPT-6 Luna Fast","fullLabel":"GPT-6 Luna Fast (OpenRouter)","provider":"openrouter","color":"#818cf8","comp":86.3,"pass":100,"passed":80,"total":80,"nat":75.7,"win":15,"dims":{"idiomaticity":72.8,"flow":81.4,"tone":69.4,"fidelity":82.2},"latSc":79.3,"p50":869,"p95":1526,"sla":{"realtime":21,"acceptable":54,"sluggish":5,"tooSlow":0},"cost":0.0898,"think":0,"pareto":true,"dq":false,"dqReason":null,"lenP50":[775,862,889,1384],"langs":{"ja":76,"ko":81.8,"en":87.7,"id":69.2,"ms":70.1,"fil":56.4,"vi":70.6,"th":72.1,"zh-TW":73.9}},{"id":"gemini-3.5-flash-lite","label":"Gemini 3.5 Flash-Lite","fullLabel":"Gemini 3.5 Flash-Lite (OpenRouter)","provider":"openrouter","color":"#2dd4bf","comp":85.5,"pass":97.5,"passed":78,"total":80,"nat":74.1,"win":17.5,"dims":{"idiomaticity":72,"flow":79.8,"tone":71.4,"fidelity":73.8},"latSc":82.1,"p50":839,"p95":1304,"sla":{"realtime":29,"acceptable":50,"sluggish":1,"tooSlow":0},"cost":0.1534,"think":0,"pareto":false,"dq":false,"dqReason":null,"lenP50":[809,809,902,1280],"langs":{"ja":84.1,"ko":83,"en":82.1,"id":63.8,"ms":67.8,"fil":52,"vi":64.6,"th":82.3,"zh-TW":55.9}},{"id":"deepseek-v4.1-flash","label":"DeepSeek V4.1 Flash","fullLabel":"DeepSeek V4.1 Flash (OpenRouter)","provider":"openrouter","color":"#a78bfa","comp":84,"pass":98.8,"passed":79,"total":80,"nat":73.1,"win":13.8,"dims":{"idiomaticity":70.5,"flow":75.8,"tone":69.5,"fidelity":80.3},"latSc":75.4,"p50":879,"p95":1926,"sla":{"realtime":37,"acceptable":28,"sluggish":13,"tooSlow":2},"cost":0.0539,"think":0,"pareto":false,"dq":false,"dqReason":null,"lenP50":[583,857,837,1750],"langs":{"ja":68.6,"ko":85.8,"en":81.5,"id":67.6,"ms":65.5,"fil":65.8,"vi":64.9,"th":73,"zh-TW":75.4}},{"id":"gpt-6-luna","label":"GPT-6 Luna","fullLabel":"GPT-6 Luna (OpenRouter)","provider":"openrouter","color":"#38bdf8","comp":82.8,"pass":98.8,"passed":79,"total":80,"nat":73.8,"win":15,"dims":{"idiomaticity":70.3,"flow":79.4,"tone":66.9,"fidelity":82.7},"latSc":69.6,"p50":1070,"p95":2091,"sla":{"realtime":2,"acceptable":65,"sluggish":9,"tooSlow":4},"cost":0.0452,"think":0,"pareto":false,"dq":false,"dqReason":null,"lenP50":[969,1046,1117,1934],"langs":{"ja":73.6,"ko":76.1,"en":88.6,"id":65.4,"ms":71.9,"fil":52.4,"vi":77,"th":70.6,"zh-TW":64.1}},{"id":"gemini-3.8-flash","label":"Gemini 3.8 Flash","fullLabel":"Gemini 3.8 Flash (OpenRouter)","provider":"openrouter","color":"#14b8a6","comp":80,"pass":100,"passed":80,"total":80,"nat":82.2,"win":26.3,"dims":{"idiomaticity":79.7,"flow":83.3,"tone":80.6,"fidelity":89.2},"latSc":45.1,"p50":1912,"p95":2997,"sla":{"realtime":0,"acceptable":7,"sluggish":60,"tooSlow":13},"cost":0.3359,"think":6,"pareto":false,"dq":false,"dqReason":null,"lenP50":[1851,1750,2149,2717],"langs":{"ja":80.5,"ko":87,"en":87.2,"id":85.4,"ms":58.9,"fil":86.7,"vi":79.4,"th":81.1,"zh-TW":83}},{"id":"haiku-5.5-direct","label":"Claude Haiku 5.5 (Direct)","fullLabel":"Claude Haiku 5.5 (Anthropic Direct)","provider":"anthropic","color":"#f59e0b","comp":79.9,"pass":92.5,"passed":74,"total":80,"nat":69.9,"win":6.3,"dims":{"idiomaticity":66.3,"flow":75.3,"tone":65.6,"fidelity":75.9},"latSc":73.8,"p50":836,"p95":2218,"sla":{"realtime":28,"acceptable":39,"sluggish":11,"tooSlow":2},"cost":0.0799,"think":12,"pareto":false,"dq":false,"dqReason":null,"lenP50":[693,824,934,2151],"langs":{"ja":58.2,"ko":73,"en":76.5,"id":76.4,"ms":70.8,"fil":68,"vi":79.7,"th":61.3,"zh-TW":68.4}},{"id":"qwen-3.8-flash","label":"Qwen 3.8 Flash","fullLabel":"Qwen 3.8 Flash (OpenRouter)","provider":"openrouter","color":"#f472b6","comp":79.8,"pass":97.5,"passed":78,"total":80,"nat":67.4,"win":11.3,"dims":{"idiomaticity":63.4,"flow":75,"tone":63.3,"fidelity":70.9},"latSc":68.7,"p50":808,"p95":3207,"sla":{"realtime":39,"acceptable":22,"sluggish":12,"tooSlow":7},"cost":0.0565,"think":0,"pareto":true,"dq":false,"dqReason":null,"lenP50":[698,765,964,1972],"langs":{"ja":69.2,"ko":53.6,"en":82.4,"id":66.7,"ms":69.2,"fil":38.8,"vi":69.7,"th":64.2,"zh-TW":65.5}},{"id":"haiku-5.5-openrouter","label":"Claude Haiku 5.5","fullLabel":"Claude Haiku 5.5 (OpenRouter)","provider":"openrouter","color":"#fb923c","comp":79.6,"pass":92.5,"passed":74,"total":80,"nat":71.1,"win":16.3,"dims":{"idiomaticity":67.8,"flow":75.9,"tone":69.1,"fidelity":74.5},"latSc":71,"p50":986,"p95":2145,"sla":{"realtime":0,"acceptable":66,"sluggish":12,"tooSlow":2},"cost":0.0737,"think":0,"pareto":false,"dq":false,"dqReason":null,"lenP50":[878,956,1128,2122],"langs":{"ja":67.7,"ko":84.2,"en":78.2,"id":63.3,"ms":66.9,"fil":69.6,"vi":72.5,"th":61.6,"zh-TW":69.4}},{"id":"mistral-small-4","label":"Mistral Small 4","fullLabel":"Mistral Small 4 (OpenRouter)","provider":"openrouter","color":"#fb7185","comp":71.9,"pass":88.8,"passed":71,"total":80,"nat":52.2,"win":5,"dims":{"idiomaticity":50.6,"flow":63,"tone":47.8,"fidelity":44.2},"latSc":72.3,"p50":902,"p95":2216,"sla":{"realtime":28,"acceptable":43,"sluggish":5,"tooSlow":4},"cost":0.0523,"think":0,"pareto":false,"dq":false,"dqReason":null,"lenP50":[756,883,1002,1987],"langs":{"ja":49.8,"ko":46.7,"en":60.9,"id":51.8,"ms":45.4,"fil":38,"vi":60.2,"th":31.8,"zh-TW":69.3}},{"id":"gpt-6-luna-pro","label":"GPT-6 Luna Pro","fullLabel":"GPT-6 Luna Pro (OpenRouter)","provider":"openrouter","color":"#60a5fa","comp":76.4,"pass":100,"passed":80,"total":80,"nat":75.1,"win":17.5,"dims":{"idiomaticity":71.9,"flow":80.9,"tone":68.6,"fidelity":82.7},"latSc":40.3,"p50":2120,"p95":3098,"sla":{"realtime":0,"acceptable":0,"sluggish":69,"tooSlow":11},"cost":0.2088,"think":0,"pareto":false,"dq":true,"dqReason":"Median latency p50 (2120ms) \u003e= 2000ms live cutoff","lenP50":[2013,2052,2116,3034],"langs":{"ja":73.8,"ko":78.7,"en":89.6,"id":64.6,"ms":67.5,"fil":54.7,"vi":71.5,"th":73.9,"zh-TW":79.4}},{"id":"gemini-4-hydrogen-conduit","label":"Gemini 4 Hydrogen (Conduit)","fullLabel":"Gemini 4 Hydrogen (Conduit / low)","provider":"gemini","color":"#34d399","comp":76.1,"pass":100,"passed":80,"total":80,"nat":88.6,"win":50,"dims":{"idiomaticity":87,"flow":88.4,"tone":89.8,"fidelity":91.1},"latSc":20.4,"p50":2973,"p95":5901,"sla":{"realtime":0,"acceptable":2,"sluggish":27,"tooSlow":51},"cost":3.234,"think":362,"pareto":false,"dq":true,"dqReason":"Median latency p50 (2973ms) \u003e= 2000ms live cutoff","lenP50":[1619,2994,3853,5732],"langs":{"ja":85.8,"ko":83.8,"en":92.1,"id":91.8,"ms":81.9,"fil":88.6,"vi":94.6,"th":94.8,"zh-TW":82.5}},{"id":"gemini-4-hydrogen-context","label":"Gemini 4 Hydrogen (Context)","fullLabel":"Gemini 4 Hydrogen (Context JSON / low)","provider":"gemini","color":"#10b981","comp":75.3,"pass":100,"passed":80,"total":80,"nat":83.8,"win":30,"dims":{"idiomaticity":81.1,"flow":87.2,"tone":81.7,"fidelity":88},"latSc":24,"p50":2605,"p95":6488,"sla":{"realtime":0,"acceptable":7,"sluggish":32,"tooSlow":41},"cost":3.1217,"think":315,"pareto":false,"dq":true,"dqReason":"Median latency p50 (2605ms) \u003e= 2000ms live cutoff","lenP50":[1790,2467,3182,6446],"langs":{"ja":80,"ko":91,"en":87.3,"id":83.2,"ms":71.9,"fil":84.1,"vi":83.1,"th":94,"zh-TW":77.4}},{"id":"glm-5.3-flash","label":"GLM 5.3 Flash","fullLabel":"GLM 5.3 Flash (OpenRouter)","provider":"openrouter","color":"#c084fc","comp":68.5,"pass":86.3,"passed":69,"total":80,"nat":69.8,"win":22.5,"dims":{"idiomaticity":67.2,"flow":71.4,"tone":70.5,"fidelity":73.3},"latSc":38,"p50":2227,"p95":3115,"sla":{"realtime":0,"acceptable":12,"sluggish":36,"tooSlow":32},"cost":0.1129,"think":313,"pareto":false,"dq":true,"dqReason":"Median latency p50 (2227ms) \u003e= 2000ms live cutoff","lenP50":[1663,2060,2705,3104],"langs":{"ja":71.4,"ko":77.1,"en":77.6,"id":72.3,"ms":50.3,"fil":42.1,"vi":76,"th":59.7,"zh-TW":68.7}}],"langSota":[{"code":"ja","name":"Japanese","native":"日本語","caseCount":17,"overallSota":{"id":"gemini-3.5-flash-lite","label":"Gemini 3.5 Flash-Lite","color":"#2dd4bf","score":84.1,"count":17,"p50":839,"pass":97.5,"cost":0.1534},"overallRunnerUp":{"id":"gemini-3.8-flash","label":"Gemini 3.8 Flash","color":"#14b8a6","score":80.5,"count":17,"p50":1912,"pass":100,"cost":0.3359},"fastSota":{"id":"gemini-3.5-flash-lite","label":"Gemini 3.5 Flash-Lite","color":"#2dd4bf","score":84.1,"count":17,"p50":839,"pass":97.5,"cost":0.1534},"fastRunnerUp":{"id":"gpt-6-luna-fast","label":"GPT-6 Luna Fast","color":"#818cf8","score":76,"count":17,"p50":869,"pass":100,"cost":0.0898}},{"code":"ko","name":"Korean","native":"한국어","caseCount":9,"overallSota":{"id":"gemini-3.8-flash","label":"Gemini 3.8 Flash","color":"#14b8a6","score":87,"count":9,"p50":1912,"pass":100,"cost":0.3359},"overallRunnerUp":{"id":"deepseek-v4.1-flash","label":"DeepSeek V4.1 Flash","color":"#a78bfa","score":85.8,"count":9,"p50":879,"pass":98.8,"cost":0.0539},"fastSota":{"id":"deepseek-v4.1-flash","label":"DeepSeek V4.1 Flash","color":"#a78bfa","score":85.8,"count":9,"p50":879,"pass":98.8,"cost":0.0539},"fastRunnerUp":{"id":"haiku-5.5-openrouter","label":"Claude Haiku 5.5","color":"#fb923c","score":84.2,"count":9,"p50":986,"pass":92.5,"cost":0.0737}},{"code":"en","name":"English","native":"English","caseCount":15,"overallSota":{"id":"gpt-6-luna","label":"GPT-6 Luna","color":"#38bdf8","score":88.6,"count":15,"p50":1070,"pass":98.8,"cost":0.0452},"overallRunnerUp":{"id":"gpt-6-luna-fast","label":"GPT-6 Luna Fast","color":"#818cf8","score":87.7,"count":15,"p50":869,"pass":100,"cost":0.0898},"fastSota":{"id":"gpt-6-luna","label":"GPT-6 Luna","color":"#38bdf8","score":88.6,"count":15,"p50":1070,"pass":98.8,"cost":0.0452},"fastRunnerUp":{"id":"gpt-6-luna-fast","label":"GPT-6 Luna Fast","color":"#818cf8","score":87.7,"count":15,"p50":869,"pass":100,"cost":0.0898}},{"code":"id","name":"Bahasa Indonesia","native":"Indonesia","caseCount":10,"overallSota":{"id":"gemini-3.8-flash","label":"Gemini 3.8 Flash","color":"#14b8a6","score":85.4,"count":10,"p50":1912,"pass":100,"cost":0.3359},"overallRunnerUp":{"id":"haiku-5.5-direct","label":"Claude Haiku 5.5 (Direct)","color":"#f59e0b","score":76.4,"count":10,"p50":836,"pass":92.5,"cost":0.0799},"fastSota":{"id":"haiku-5.5-direct","label":"Claude Haiku 5.5 (Direct)","color":"#f59e0b","score":76.4,"count":10,"p50":836,"pass":92.5,"cost":0.0799},"fastRunnerUp":{"id":"gpt-6-luna-fast","label":"GPT-6 Luna Fast","color":"#818cf8","score":69.2,"count":10,"p50":869,"pass":100,"cost":0.0898}},{"code":"ms","name":"Bahasa Malaysia","native":"Melayu","caseCount":5,"overallSota":{"id":"gpt-6-luna","label":"GPT-6 Luna","color":"#38bdf8","score":71.9,"count":5,"p50":1070,"pass":98.8,"cost":0.0452},"overallRunnerUp":{"id":"haiku-5.5-direct","label":"Claude Haiku 5.5 (Direct)","color":"#f59e0b","score":70.8,"count":5,"p50":836,"pass":92.5,"cost":0.0799},"fastSota":{"id":"gpt-6-luna","label":"GPT-6 Luna","color":"#38bdf8","score":71.9,"count":5,"p50":1070,"pass":98.8,"cost":0.0452},"fastRunnerUp":{"id":"haiku-5.5-direct","label":"Claude Haiku 5.5 (Direct)","color":"#f59e0b","score":70.8,"count":5,"p50":836,"pass":92.5,"cost":0.0799}},{"code":"fil","name":"Filipino","native":"Filipino","caseCount":4,"overallSota":{"id":"gemini-3.8-flash","label":"Gemini 3.8 Flash","color":"#14b8a6","score":86.7,"count":4,"p50":1912,"pass":100,"cost":0.3359},"overallRunnerUp":{"id":"haiku-5.5-openrouter","label":"Claude Haiku 5.5","color":"#fb923c","score":69.6,"count":4,"p50":986,"pass":92.5,"cost":0.0737},"fastSota":{"id":"haiku-5.5-openrouter","label":"Claude Haiku 5.5","color":"#fb923c","score":69.6,"count":4,"p50":986,"pass":92.5,"cost":0.0737},"fastRunnerUp":{"id":"haiku-5.5-direct","label":"Claude Haiku 5.5 (Direct)","color":"#f59e0b","score":68,"count":4,"p50":836,"pass":92.5,"cost":0.0799}},{"code":"vi","name":"Vietnamese","native":"Tiếng Việt","caseCount":7,"overallSota":{"id":"haiku-5.5-direct","label":"Claude Haiku 5.5 (Direct)","color":"#f59e0b","score":79.7,"count":7,"p50":836,"pass":92.5,"cost":0.0799},"overallRunnerUp":{"id":"gemini-3.8-flash","label":"Gemini 3.8 Flash","color":"#14b8a6","score":79.4,"count":7,"p50":1912,"pass":100,"cost":0.3359},"fastSota":{"id":"haiku-5.5-direct","label":"Claude Haiku 5.5 (Direct)","color":"#f59e0b","score":79.7,"count":7,"p50":836,"pass":92.5,"cost":0.0799},"fastRunnerUp":{"id":"gpt-6-luna","label":"GPT-6 Luna","color":"#38bdf8","score":77,"count":7,"p50":1070,"pass":98.8,"cost":0.0452}},{"code":"th","name":"Thai","native":"ไทย","caseCount":6,"overallSota":{"id":"gemini-3.5-flash-lite","label":"Gemini 3.5 Flash-Lite","color":"#2dd4bf","score":82.3,"count":6,"p50":839,"pass":97.5,"cost":0.1534},"overallRunnerUp":{"id":"gemini-3.8-flash","label":"Gemini 3.8 Flash","color":"#14b8a6","score":81.1,"count":6,"p50":1912,"pass":100,"cost":0.3359},"fastSota":{"id":"gemini-3.5-flash-lite","label":"Gemini 3.5 Flash-Lite","color":"#2dd4bf","score":82.3,"count":6,"p50":839,"pass":97.5,"cost":0.1534},"fastRunnerUp":{"id":"deepseek-v4.1-flash","label":"DeepSeek V4.1 Flash","color":"#a78bfa","score":73,"count":6,"p50":879,"pass":98.8,"cost":0.0539}},{"code":"zh-TW","name":"Traditional Chinese","native":"繁體中文","caseCount":7,"overallSota":{"id":"gemini-3.8-flash","label":"Gemini 3.8 Flash","color":"#14b8a6","score":83,"count":7,"p50":1912,"pass":100,"cost":0.3359},"overallRunnerUp":{"id":"deepseek-v4.1-flash","label":"DeepSeek V4.1 Flash","color":"#a78bfa","score":75.4,"count":7,"p50":879,"pass":98.8,"cost":0.0539},"fastSota":{"id":"deepseek-v4.1-flash","label":"DeepSeek V4.1 Flash","color":"#a78bfa","score":75.4,"count":7,"p50":879,"pass":98.8,"cost":0.0539},"fastRunnerUp":{"id":"gpt-6-luna-fast","label":"GPT-6 Luna Fast","color":"#818cf8","score":73.9,"count":7,"p50":869,"pass":100,"cost":0.0898}}]};
+const D = {"createdAt":"2026-11-28T21:40:08.468Z","caseCount":80,"totalCalls":1040,"judges":["anthropic:claude-sonnet-5-5","gemini:gemini-4-neon"],"agreement":{"pairsCompared":1019,"pearsonR":0.795,"meanAbsDiff":9.9},"languages":[{"code":"ja","name":"Japanese","native":"日本語"},{"code":"ko","name":"Korean","native":"한국어"},{"code":"en","name":"English","native":"English"},{"code":"id","name":"Bahasa Indonesia","native":"Indonesia"},{"code":"ms","name":"Bahasa Malaysia","native":"Melayu"},{"code":"fil","name":"Filipino","native":"Filipino"},{"code":"vi","name":"Vietnamese","native":"Tiếng Việt"},{"code":"th","name":"Thai","native":"ไทย"},{"code":"zh-TW","name":"Traditional Chinese","native":"繁體中文"}],"models":[{"id":"gpt-6-luna-fast","label":"GPT-6 Luna Fast","fullLabel":"GPT-6 Luna Fast (OpenRouter)","provider":"openrouter","color":"#818cf8","comp":86.3,"pass":100,"passed":80,"total":80,"nat":75.7,"win":15,"dims":{"idiomaticity":72.8,"flow":81.4,"tone":69.4,"fidelity":82.2},"latSc":79.3,"p50":869,"p95":1526,"sla":{"realtime":21,"acceptable":54,"sluggish":5,"tooSlow":0},"cost":0.0898,"think":0,"pareto":true,"dq":false,"dqReason":null,"lenP50":[775,862,889,1384],"langs":{"ja":76,"ko":81.8,"en":87.7,"id":69.2,"ms":70.1,"fil":56.4,"vi":70.6,"th":72.1,"zh-TW":73.9}},{"id":"gemini-3.5-flash-lite","label":"Gemini 3.5 Flash-Lite","fullLabel":"Gemini 3.5 Flash-Lite (OpenRouter)","provider":"openrouter","color":"#2dd4bf","comp":85.5,"pass":97.5,"passed":78,"total":80,"nat":74.1,"win":17.5,"dims":{"idiomaticity":72,"flow":79.8,"tone":71.4,"fidelity":73.8},"latSc":82.1,"p50":839,"p95":1304,"sla":{"realtime":29,"acceptable":50,"sluggish":1,"tooSlow":0},"cost":0.1534,"think":0,"pareto":false,"dq":false,"dqReason":null,"lenP50":[809,809,902,1280],"langs":{"ja":84.1,"ko":83,"en":82.1,"id":63.8,"ms":67.8,"fil":52,"vi":64.6,"th":82.3,"zh-TW":55.9}},{"id":"deepseek-v4.1-flash","label":"DeepSeek V4.1 Flash","fullLabel":"DeepSeek V4.1 Flash (OpenRouter)","provider":"openrouter","color":"#a78bfa","comp":84,"pass":98.8,"passed":79,"total":80,"nat":73.1,"win":13.8,"dims":{"idiomaticity":70.5,"flow":75.8,"tone":69.5,"fidelity":80.3},"latSc":75.4,"p50":879,"p95":1926,"sla":{"realtime":37,"acceptable":28,"sluggish":13,"tooSlow":2},"cost":0.0539,"think":0,"pareto":false,"dq":false,"dqReason":null,"lenP50":[583,857,837,1750],"langs":{"ja":68.6,"ko":85.8,"en":81.5,"id":67.6,"ms":65.5,"fil":65.8,"vi":64.9,"th":73,"zh-TW":75.4}},{"id":"gpt-6-luna","label":"GPT-6 Luna","fullLabel":"GPT-6 Luna (OpenRouter)","provider":"openrouter","color":"#38bdf8","comp":82.8,"pass":98.8,"passed":79,"total":80,"nat":73.8,"win":15,"dims":{"idiomaticity":70.3,"flow":79.4,"tone":66.9,"fidelity":82.7},"latSc":69.6,"p50":1070,"p95":2091,"sla":{"realtime":2,"acceptable":65,"sluggish":9,"tooSlow":4},"cost":0.0452,"think":0,"pareto":false,"dq":false,"dqReason":null,"lenP50":[969,1046,1117,1934],"langs":{"ja":73.6,"ko":76.1,"en":88.6,"id":65.4,"ms":71.9,"fil":52.4,"vi":77,"th":70.6,"zh-TW":64.1}},{"id":"gemini-3.8-flash","label":"Gemini 3.8 Flash","fullLabel":"Gemini 3.8 Flash (OpenRouter)","provider":"openrouter","color":"#14b8a6","comp":80,"pass":100,"passed":80,"total":80,"nat":82.2,"win":26.3,"dims":{"idiomaticity":79.7,"flow":83.3,"tone":80.6,"fidelity":89.2},"latSc":45.1,"p50":1912,"p95":2997,"sla":{"realtime":0,"acceptable":7,"sluggish":60,"tooSlow":13},"cost":0.3359,"think":6,"pareto":false,"dq":false,"dqReason":null,"lenP50":[1851,1750,2149,2717],"langs":{"ja":80.5,"ko":87,"en":87.2,"id":85.4,"ms":58.9,"fil":86.7,"vi":79.4,"th":81.1,"zh-TW":83}},{"id":"haiku-5.5-direct","label":"Claude Haiku 5.5 (Direct)","fullLabel":"Claude Haiku 5.5 (Anthropic Direct)","provider":"anthropic","color":"#f59e0b","comp":79.9,"pass":92.5,"passed":74,"total":80,"nat":69.9,"win":6.3,"dims":{"idiomaticity":66.3,"flow":75.3,"tone":65.6,"fidelity":75.9},"latSc":73.8,"p50":836,"p95":2218,"sla":{"realtime":28,"acceptable":39,"sluggish":11,"tooSlow":2},"cost":0.0799,"think":12,"pareto":false,"dq":false,"dqReason":null,"lenP50":[693,824,934,2151],"langs":{"ja":58.2,"ko":73,"en":76.5,"id":76.4,"ms":70.8,"fil":68,"vi":79.7,"th":61.3,"zh-TW":68.4}},{"id":"qwen-3.8-flash","label":"Qwen 3.8 Flash","fullLabel":"Qwen 3.8 Flash (OpenRouter)","provider":"openrouter","color":"#f472b6","comp":79.8,"pass":97.5,"passed":78,"total":80,"nat":67.4,"win":11.3,"dims":{"idiomaticity":63.4,"flow":75,"tone":63.3,"fidelity":70.9},"latSc":68.7,"p50":808,"p95":3207,"sla":{"realtime":39,"acceptable":22,"sluggish":12,"tooSlow":7},"cost":0.0565,"think":0,"pareto":true,"dq":false,"dqReason":null,"lenP50":[698,765,964,1972],"langs":{"ja":69.2,"ko":53.6,"en":82.4,"id":66.7,"ms":69.2,"fil":38.8,"vi":69.7,"th":64.2,"zh-TW":65.5}},{"id":"haiku-5.5-openrouter","label":"Claude Haiku 5.5","fullLabel":"Claude Haiku 5.5 (OpenRouter)","provider":"openrouter","color":"#fb923c","comp":79.6,"pass":92.5,"passed":74,"total":80,"nat":71.1,"win":16.3,"dims":{"idiomaticity":67.8,"flow":75.9,"tone":69.1,"fidelity":74.5},"latSc":71,"p50":986,"p95":2145,"sla":{"realtime":0,"acceptable":66,"sluggish":12,"tooSlow":2},"cost":0.0737,"think":0,"pareto":false,"dq":false,"dqReason":null,"lenP50":[878,956,1128,2122],"langs":{"ja":67.7,"ko":84.2,"en":78.2,"id":63.3,"ms":66.9,"fil":69.6,"vi":72.5,"th":61.6,"zh-TW":69.4}},{"id":"mistral-small-4","label":"Mistral Small 4","fullLabel":"Mistral Small 4 (OpenRouter)","provider":"openrouter","color":"#fb7185","comp":71.9,"pass":88.8,"passed":71,"total":80,"nat":52.2,"win":5,"dims":{"idiomaticity":50.6,"flow":63,"tone":47.8,"fidelity":44.2},"latSc":72.3,"p50":902,"p95":2216,"sla":{"realtime":28,"acceptable":43,"sluggish":5,"tooSlow":4},"cost":0.0523,"think":0,"pareto":false,"dq":false,"dqReason":null,"lenP50":[756,883,1002,1987],"langs":{"ja":49.8,"ko":46.7,"en":60.9,"id":51.8,"ms":45.4,"fil":38,"vi":60.2,"th":31.8,"zh-TW":69.3}},{"id":"gpt-6-luna-pro","label":"GPT-6 Luna Pro","fullLabel":"GPT-6 Luna Pro (OpenRouter)","provider":"openrouter","color":"#60a5fa","comp":76.4,"pass":100,"passed":80,"total":80,"nat":75.1,"win":17.5,"dims":{"idiomaticity":71.9,"flow":80.9,"tone":68.6,"fidelity":82.7},"latSc":40.3,"p50":2120,"p95":3098,"sla":{"realtime":0,"acceptable":0,"sluggish":69,"tooSlow":11},"cost":0.2088,"think":0,"pareto":false,"dq":true,"dqReason":"Median latency p50 (2120ms) \u003e= 2000ms live cutoff","lenP50":[2013,2052,2116,3034],"langs":{"ja":73.8,"ko":78.7,"en":89.6,"id":64.6,"ms":67.5,"fil":54.7,"vi":71.5,"th":73.9,"zh-TW":79.4}},{"id":"gemini-4-hydrogen-conduit","label":"Gemini 4 Hydrogen (Conduit)","fullLabel":"Gemini 4 Hydrogen (Conduit / low)","provider":"gemini","color":"#34d399","comp":76.1,"pass":100,"passed":80,"total":80,"nat":88.6,"win":50,"dims":{"idiomaticity":87,"flow":88.4,"tone":89.8,"fidelity":91.1},"latSc":20.4,"p50":2973,"p95":5901,"sla":{"realtime":0,"acceptable":2,"sluggish":27,"tooSlow":51},"cost":3.234,"think":362,"pareto":false,"dq":true,"dqReason":"Median latency p50 (2973ms) \u003e= 2000ms live cutoff","lenP50":[1619,2994,3853,5732],"langs":{"ja":85.8,"ko":83.8,"en":92.1,"id":91.8,"ms":81.9,"fil":88.6,"vi":94.6,"th":94.8,"zh-TW":82.5}},{"id":"gemini-4-hydrogen-context","label":"Gemini 4 Hydrogen (Context)","fullLabel":"Gemini 4 Hydrogen (Context JSON / low)","provider":"gemini","color":"#10b981","comp":75.3,"pass":100,"passed":80,"total":80,"nat":83.8,"win":30,"dims":{"idiomaticity":81.1,"flow":87.2,"tone":81.7,"fidelity":88},"latSc":24,"p50":2605,"p95":6488,"sla":{"realtime":0,"acceptable":7,"sluggish":32,"tooSlow":41},"cost":3.1217,"think":315,"pareto":false,"dq":true,"dqReason":"Median latency p50 (2605ms) \u003e= 2000ms live cutoff","lenP50":[1790,2467,3182,6446],"langs":{"ja":80,"ko":91,"en":87.3,"id":83.2,"ms":71.9,"fil":84.1,"vi":83.1,"th":94,"zh-TW":77.4}},{"id":"glm-5.3-flash","label":"GLM 5.3 Flash","fullLabel":"GLM 5.3 Flash (OpenRouter)","provider":"openrouter","color":"#c084fc","comp":68.5,"pass":86.3,"passed":69,"total":80,"nat":69.8,"win":22.5,"dims":{"idiomaticity":67.2,"flow":71.4,"tone":70.5,"fidelity":73.3},"latSc":38,"p50":2227,"p95":3115,"sla":{"realtime":0,"acceptable":12,"sluggish":36,"tooSlow":32},"cost":0.1129,"think":313,"pareto":false,"dq":true,"dqReason":"Median latency p50 (2227ms) \u003e= 2000ms live cutoff","lenP50":[1663,2060,2705,3104],"langs":{"ja":71.4,"ko":77.1,"en":77.6,"id":72.3,"ms":50.3,"fil":42.1,"vi":76,"th":59.7,"zh-TW":68.7}}],"langSota":[{"code":"ja","name":"Japanese","native":"日本語","caseCount":17,"overallSota":{"id":"gemini-3.5-flash-lite","label":"Gemini 3.5 Flash-Lite","color":"#2dd4bf","score":84.1,"count":17,"p50":839,"pass":97.5,"cost":0.1534},"fastSota":{"id":"gemini-3.5-flash-lite","label":"Gemini 3.5 Flash-Lite","color":"#2dd4bf","score":84.1,"count":17,"p50":839,"pass":97.5,"cost":0.1534}},{"code":"ko","name":"Korean","native":"한국어","caseCount":9,"overallSota":{"id":"gemini-3.8-flash","label":"Gemini 3.8 Flash","color":"#14b8a6","score":87,"count":9,"p50":1912,"pass":100,"cost":0.3359},"fastSota":{"id":"deepseek-v4.1-flash","label":"DeepSeek V4.1 Flash","color":"#a78bfa","score":85.8,"count":9,"p50":879,"pass":98.8,"cost":0.0539}},{"code":"en","name":"English","native":"English","caseCount":15,"overallSota":{"id":"gpt-6-luna","label":"GPT-6 Luna","color":"#38bdf8","score":88.6,"count":15,"p50":1070,"pass":98.8,"cost":0.0452},"fastSota":{"id":"gpt-6-luna","label":"GPT-6 Luna","color":"#38bdf8","score":88.6,"count":15,"p50":1070,"pass":98.8,"cost":0.0452}},{"code":"id","name":"Bahasa Indonesia","native":"Indonesia","caseCount":10,"overallSota":{"id":"gemini-3.8-flash","label":"Gemini 3.8 Flash","color":"#14b8a6","score":85.4,"count":10,"p50":1912,"pass":100,"cost":0.3359},"fastSota":{"id":"haiku-5.5-direct","label":"Claude Haiku 5.5 (Direct)","color":"#f59e0b","score":76.4,"count":10,"p50":836,"pass":92.5,"cost":0.0799}},{"code":"ms","name":"Bahasa Malaysia","native":"Melayu","caseCount":5,"overallSota":{"id":"gpt-6-luna","label":"GPT-6 Luna","color":"#38bdf8","score":71.9,"count":5,"p50":1070,"pass":98.8,"cost":0.0452},"fastSota":{"id":"gpt-6-luna","label":"GPT-6 Luna","color":"#38bdf8","score":71.9,"count":5,"p50":1070,"pass":98.8,"cost":0.0452}},{"code":"fil","name":"Filipino","native":"Filipino","caseCount":4,"overallSota":{"id":"gemini-3.8-flash","label":"Gemini 3.8 Flash","color":"#14b8a6","score":86.7,"count":4,"p50":1912,"pass":100,"cost":0.3359},"fastSota":{"id":"haiku-5.5-openrouter","label":"Claude Haiku 5.5","color":"#fb923c","score":69.6,"count":4,"p50":986,"pass":92.5,"cost":0.0737}},{"code":"vi","name":"Vietnamese","native":"Tiếng Việt","caseCount":7,"overallSota":{"id":"haiku-5.5-direct","label":"Claude Haiku 5.5 (Direct)","color":"#f59e0b","score":79.7,"count":7,"p50":836,"pass":92.5,"cost":0.0799},"fastSota":{"id":"haiku-5.5-direct","label":"Claude Haiku 5.5 (Direct)","color":"#f59e0b","score":79.7,"count":7,"p50":836,"pass":92.5,"cost":0.0799}},{"code":"th","name":"Thai","native":"ไทย","caseCount":6,"overallSota":{"id":"gemini-3.5-flash-lite","label":"Gemini 3.5 Flash-Lite","color":"#2dd4bf","score":82.3,"count":6,"p50":839,"pass":97.5,"cost":0.1534},"fastSota":{"id":"gemini-3.5-flash-lite","label":"Gemini 3.5 Flash-Lite","color":"#2dd4bf","score":82.3,"count":6,"p50":839,"pass":97.5,"cost":0.1534}},{"code":"zh-TW","name":"Traditional Chinese","native":"繁體中文","caseCount":7,"overallSota":{"id":"gemini-3.8-flash","label":"Gemini 3.8 Flash","color":"#14b8a6","score":83,"count":7,"p50":1912,"pass":100,"cost":0.3359},"fastSota":{"id":"deepseek-v4.1-flash","label":"DeepSeek V4.1 Flash","color":"#a78bfa","score":75.4,"count":7,"p50":879,"pass":98.8,"cost":0.0539}}]};
 const fmtMs = ms => ms >= 1000 ? (ms / 1000).toFixed(2) + 's' : Math.round(ms) + 'ms';
 const fmtUsd = v => '$' + v.toFixed(3);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// Meta strip
 const eligibleModels = D.models.filter(m => !m.dq);
 const dqModels = D.models.filter(m => m.dq);
+
+// Meta strip
 document.getElementById('meta-strip').innerHTML = [
   '<strong>' + eligibleModels.length + '</strong> eligible · <strong>' + dqModels.length + '</strong> DQ (&ge;2.0s)',
   '<strong>' + D.caseCount + '</strong> hard cases (' + D.totalCalls.toLocaleString() + ' calls)',
@@ -425,35 +432,39 @@ document.getElementById('meta-strip').innerHTML = [
   D.agreement ? 'Judge agreement <strong>r = ' + D.agreement.pearsonR + '</strong>' : null,
 ].filter(Boolean).map(t => '<span class="chip">' + t + '</span>').join('');
 
-// Spotlights (eligible models only)
+// Spotlights (eligible only)
 const byComp = [...eligibleModels].sort((a, b) => b.comp - a.comp);
 const byNat = [...eligibleModels].sort((a, b) => b.nat - a.nat);
 const byNatAll = [...D.models].sort((a, b) => b.nat - a.nat);
 const fastest = [...eligibleModels].sort((a, b) => a.p50 - b.p50)[0];
 const cheapestGood = [...eligibleModels].filter(m => m.pass >= 98).sort((a, b) => a.cost - b.cost)[0];
 document.getElementById('spotlights').innerHTML = [
-  { k: 'Overall Live Champion', v: byComp[0].label, s: byComp[0].comp.toFixed(1) + ' score · ' + byComp[0].pass.toFixed(0) + '% pass · ' + fmtMs(byComp[0].p50) + ' p50 · ' + fmtUsd(byComp[0].cost) + '/1K' },
+  { k: 'Overall Champion', v: byComp[0].label, s: byComp[0].comp.toFixed(1) + ' score · ' + byComp[0].pass.toFixed(0) + '% pass · ' + fmtMs(byComp[0].p50) + ' p50' },
   { k: 'Eligible Naturalness SOTA', v: byNat[0].label, s: byNat[0].nat.toFixed(1) + '/100 naturalness · ' + byNat[0].pass.toFixed(0) + '% pass · ' + fmtMs(byNat[0].p50) + ' p50' },
-  { k: 'Best Value (≥98% Pass)', v: cheapestGood.label, s: fmtUsd(cheapestGood.cost) + '/1K · ' + cheapestGood.pass.toFixed(1) + '% pass · ' + cheapestGood.nat.toFixed(1) + ' nat · ' + fmtMs(cheapestGood.p50) + ' p50' },
+  { k: 'Best Value (≥98% Pass)', v: cheapestGood.label, s: fmtUsd(cheapestGood.cost) + '/1K · ' + cheapestGood.pass.toFixed(1) + '% pass · ' + fmtMs(cheapestGood.p50) + ' p50' },
   { k: 'Fastest Median Latency', v: fastest.label, s: fmtMs(fastest.p50) + ' p50 · ' + fmtMs(fastest.p95) + ' p95 · ' + fastest.pass.toFixed(1) + '% pass' },
 ].map(c => '<div class="spot"><div class="spot-k">' + esc(c.k) + '</div><div class="spot-v">' + esc(c.v) + '</div><div class="spot-s">' + esc(c.s) + '</div></div>').join('');
 
-// SOTA by Language
+// SOTA by Language (muted monochrome bars)
 let sotaMode = 'both';
 function renderSota() {
   document.getElementById('sota-grid').innerHTML = D.langSota.map(l => {
     const ov = l.overallSota;
     const fa = l.fastSota;
-    const row = (tag, item, extra) => !item ? '' :
+    const same = ov && fa && ov.id === fa.id;
+    const row = (tag, item, extra, isSecondary) => !item ? '' :
       '<div class="sota-row">' +
         '<div class="sota-tag"><span>' + tag + '</span><span>' + extra + '</span></div>' +
-        '<div class="sota-model"><span><span class="dot" style="background:' + item.color + '"></span>' + esc(item.label) + '</span><span class="sota-score">' + item.score.toFixed(1) + '</span></div>' +
-        '<div class="bar-track"><div class="bar-fill" style="width:' + Math.min(100, item.score) + '%;background:' + item.color + '"></div></div>' +
+        '<div class="sota-model"><span>' + esc(item.label) + '</span><span class="sota-score">' + item.score.toFixed(1) + '</span></div>' +
+        '<div class="bar-track"><div class="bar-fill' + (isSecondary ? ' secondary' : '') + '" style="width:' + Math.min(100, item.score) + '%"></div></div>' +
       '</div>';
     return '<div class="lang-card">' +
       '<div class="lang-top"><div><span class="lang-name">' + esc(l.name) + '</span><span class="lang-native">' + esc(l.native) + '</span></div><span class="lang-cases">' + l.caseCount + ' cases</span></div>' +
-      (sotaMode !== 'fast' ? row('Quality SOTA', ov, fmtMs(ov.p50) + ' p50') : '') +
-      (sotaMode !== 'overall' ? row('Fast Live SOTA (≤1.5s)', fa, fmtMs(fa.p50) + ' p50 · ' + fmtUsd(fa.cost) + '/1K') : '') +
+      (sotaMode === 'both' && same
+        ? row('SOTA & Fast Live', ov, fmtMs(ov.p50) + ' p50 · ' + fmtUsd(ov.cost) + '/1K', false)
+        : (sotaMode !== 'fast' ? row('Quality SOTA (<2s)', ov, fmtMs(ov.p50) + ' p50', false) : '') +
+          (sotaMode !== 'overall' ? row('Fast Live (≤1.5s)', fa, fmtMs(fa.p50) + ' p50 · ' + fmtUsd(fa.cost) + '/1K', true) : '')
+      ) +
     '</div>';
   }).join('');
 }
@@ -466,55 +477,95 @@ document.querySelectorAll('#sota-mode button').forEach(btn => {
 });
 renderSota();
 
-// Chart 1: Naturalness vs Latency Frontier
+// Chart 1: Naturalness vs Latency Frontier (muted by default; reveal color on hover)
 (function renderFrontier() {
+  const svg = document.getElementById('frontier-svg');
+  const tip = document.getElementById('frontier-tip');
+  const card = document.getElementById('frontier-card');
   const W = 540, H = 280, pL = 42, pR = 20, pT = 18, pB = 34, maxX = 3200, minY = 48, maxY = 94;
   const x = v => pL + (Math.min(v, maxX) / maxX) * (W - pL - pR);
   const y = v => pT + ((maxY - v) / (maxY - minY)) * (H - pT - pB);
   let s = '';
-  // Shaded DQ zone for p50 >= 2000ms
-  s += '<rect x="' + x(2000) + '" y="' + pT + '" width="' + (x(maxX) - x(2000)) + '" height="' + (H - pT - pB) + '" fill="var(--bad)" opacity="0.06" />';
-  s += '<line x1="' + x(2000) + '" y1="' + pT + '" x2="' + x(2000) + '" y2="' + (H - pB) + '" stroke="var(--bad)" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.8" />';
-  s += '<text x="' + (x(2000) + 6) + '" y="' + (H - pB - 6) + '" fill="var(--bad)" font-size="9" font-family="var(--mono)">DQ zone (≥2.0s)</text>';
+  s += '<rect x="' + x(2000) + '" y="' + pT + '" width="' + (x(maxX) - x(2000)) + '" height="' + (H - pT - pB) + '" fill="var(--dq-tint)" />';
+  s += '<line x1="' + x(2000) + '" y1="' + pT + '" x2="' + x(2000) + '" y2="' + (H - pB) + '" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.65" />';
+  s += '<text x="' + (x(2000) + 6) + '" y="' + (H - pB - 6) + '" fill="var(--muted)" font-size="9" font-family="var(--mono)">DQ cutoff (≥2.0s)</text>';
   [50, 60, 70, 80, 90].forEach(n => {
     const yy = y(n);
     s += '<line x1="' + pL + '" y1="' + yy + '" x2="' + (W - pR) + '" y2="' + yy + '" stroke="var(--border)" stroke-width="1" />';
     s += '<text x="' + (pL - 6) + '" y="' + (yy + 3) + '" fill="var(--muted)" font-size="9.5" font-family="var(--mono)" text-anchor="end">' + n + '</text>';
   });
   [0, 500, 1000, 1500, 2000, 2500, 3000].forEach(ms => {
-    const xx = x(ms);
-    s += '<text x="' + xx + '" y="' + (H - pB + 15) + '" fill="var(--muted)" font-size="9.5" font-family="var(--mono)" text-anchor="middle">' + fmtMs(ms) + '</text>';
+    s += '<text x="' + x(ms) + '" y="' + (H - pB + 15) + '" fill="var(--muted)" font-size="9.5" font-family="var(--mono)" text-anchor="middle">' + fmtMs(ms) + '</text>';
   });
   const natPareto = eligibleModels.filter(m => !eligibleModels.some(o => o.id !== m.id && o.nat >= m.nat && o.p50 <= m.p50 && (o.nat > m.nat || o.p50 < m.p50))).sort((a, b) => a.p50 - b.p50);
   if (natPareto.length >= 2) {
-    s += '<path d="' + natPareto.map((m, i) => (i === 0 ? 'M' : 'L') + x(m.p50) + ',' + y(m.nat)).join(' ') + '" fill="none" stroke="var(--good)" stroke-width="1.5" stroke-dasharray="4 3" />';
+    s += '<path d="' + natPareto.map((m, i) => (i === 0 ? 'M' : 'L') + x(m.p50) + ',' + y(m.nat)).join(' ') + '" fill="none" stroke="var(--ink-soft)" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.65" />';
   }
   const labels = {
-    'gemini-4-hydrogen-conduit': [-114, -9, 'Gemini 4H (DQ)'],
-    'gemini-3.8-flash': [-98, -9, 'Gemini 3.8 Flash (82.2)'],
-    'gpt-6-luna-fast': [8, -9, 'Luna Fast (75.7)'],
+    'gemini-4-hydrogen-conduit': [-108, -9, 'Gemini 4H (DQ)'],
+    'gemini-3.8-flash': [-98, -9, 'Gemini 3.8 Flash'],
+    'gpt-6-luna-fast': [9, -9, 'Luna Fast'],
     'gemini-3.5-flash-lite': [-86, -8, '3.5 Flash-Lite'],
     'deepseek-v4.1-flash': [26, 15, 'DeepSeek V4.1'],
     'haiku-5.5-direct': [-68, 4, 'Haiku Direct'],
     'qwen-3.8-flash': [-54, 15, 'Qwen 3.8'],
-    'mistral-small-4': [8, -2, 'Mistral 4 (52.2)'],
+    'mistral-small-4': [9, -2, 'Mistral 4'],
   };
   D.models.forEach(m => {
     const cx = x(m.p50), cy = y(m.nat);
     const isP = natPareto.some(p => p.id === m.id);
-    const op = m.dq ? '0.45' : '1';
-    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (isP ? 5.8 : 4.2) + '" fill="' + m.color + '" opacity="' + op + '" stroke="var(--surface)" stroke-width="1.8"><title>' + esc(m.label + (m.dq ? ' [DQ ≥2s]' : '') + ': ' + m.nat + ' naturalness, ' + fmtMs(m.p50) + ' p50') + '</title></circle>';
+    const baseFill = m.dq ? 'var(--ink-bar-2)' : isP ? 'var(--text)' : 'var(--ink-soft)';
+    const baseOp = m.dq ? '0.4' : isP ? '0.95' : '0.7';
     if (labels[m.id]) {
       const [dx, dy, txt] = labels[m.id];
-      s += '<text x="' + (cx + dx) + '" y="' + (cy + dy) + '" fill="' + (m.dq ? 'var(--bad)' : isP ? 'var(--text)' : 'var(--muted)') + '" opacity="' + (m.dq ? '0.75' : '1') + '" font-size="9" font-weight="' + (isP ? '600' : '400') + '" font-family="var(--mono)">' + txt + '</text>';
+      s += '<text class="series-label" data-id="' + m.id + '" x="' + (cx + dx) + '" y="' + (cy + dy) + '" fill="' + (isP ? 'var(--text)' : 'var(--muted)') + '" opacity="' + (m.dq ? '0.55' : '0.9') + '" font-size="9" font-weight="' + (isP ? '600' : '400') + '" font-family="var(--mono)">' + txt + '</text>';
     }
+    s += '<circle class="series-node" data-id="' + m.id + '" data-color="' + m.color + '" data-base-fill="' + baseFill + '" cx="' + cx + '" cy="' + cy + '" r="' + (isP ? 5.8 : 4.5) + '" fill="' + baseFill + '" opacity="' + baseOp + '" stroke="var(--surface)" stroke-width="1.8" />';
   });
   s += '<text x="' + ((pL + W - pR) / 2) + '" y="' + (H - 4) + '" fill="var(--muted)" font-size="10" text-anchor="middle">Median Latency (p50)</text>';
-  document.getElementById('frontier-svg').innerHTML = s;
+  svg.innerHTML = s;
+
+  const modelMap = Object.fromEntries(D.models.map(m => [m.id, m]));
+  svg.querySelectorAll('.series-node').forEach(node => {
+    node.addEventListener('mouseenter', e => {
+      const id = node.dataset.id;
+      const m = modelMap[id];
+      svg.classList.add('has-hover');
+      node.classList.add('is-hot');
+      node.setAttribute('fill', node.dataset.color);
+      node.setAttribute('r', '7.5');
+      const lbl = svg.querySelector('.series-label[data-id="' + id + '"]');
+      if (lbl) { lbl.classList.add('is-hot'); lbl.setAttribute('fill', node.dataset.color); }
+      tip.innerHTML = '<strong style="color:' + m.color + '">' + esc(m.label) + (m.dq ? ' [DQ ≥2s]' : '') + '</strong><br/>' +
+        'Score ' + m.comp.toFixed(1) + ' · Pass ' + m.pass.toFixed(1) + '% · Nat ' + m.nat.toFixed(1) + '<br/>' +
+        'p50 ' + fmtMs(m.p50) + ' · p95 ' + fmtMs(m.p95) + ' · ' + fmtUsd(m.cost) + '/1K';
+      const rect = card.getBoundingClientRect();
+      const left = Math.min(rect.width - 230, Math.max(12, e.clientX - rect.left + 12));
+      const top = Math.max(12, e.clientY - rect.top - 58);
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+      tip.style.opacity = '1';
+    });
+    node.addEventListener('mouseleave', () => {
+      const id = node.dataset.id;
+      svg.classList.remove('has-hover');
+      node.classList.remove('is-hot');
+      node.setAttribute('fill', node.dataset.baseFill);
+      const isP = natPareto.some(p => p.id === id);
+      node.setAttribute('r', isP ? '5.8' : '4.5');
+      const lbl = svg.querySelector('.series-label[data-id="' + id + '"]');
+      if (lbl) { lbl.classList.remove('is-hot'); lbl.setAttribute('fill', isP ? 'var(--text)' : 'var(--muted)'); }
+      tip.style.opacity = '0';
+    });
+  });
 })();
 
-// Chart 2: Latency Scaling across Length Tiers (6 representative contenders)
+// Chart 2: Latency Scaling across Length Tiers (muted by default; reveal color on hover)
 (function renderScaling() {
+  const svg = document.getElementById('scaling-svg');
+  const legend = document.getElementById('scaling-legend');
+  const tip = document.getElementById('scaling-tip');
+  const card = document.getElementById('scaling-card');
   const pickIds = ['gpt-6-luna-fast', 'gemini-3.5-flash-lite', 'deepseek-v4.1-flash', 'haiku-5.5-direct', 'gemini-3.8-flash', 'gemini-4-hydrogen-conduit'];
   const picked = pickIds.map(id => D.models.find(m => m.id === id)).filter(Boolean);
   const tiers = ['Micro (≤12c)', 'Short', 'Medium', 'Long (100w)'];
@@ -527,78 +578,110 @@ renderSota();
     s += '<line x1="' + pL + '" y1="' + yy + '" x2="' + (W - pR) + '" y2="' + yy + '" stroke="var(--border)" stroke-width="1" />';
     s += '<text x="' + (pL - 6) + '" y="' + (yy + 3) + '" fill="var(--muted)" font-size="9.5" font-family="var(--mono)" text-anchor="end">' + fmtMs(ms) + '</text>';
   });
-  const yCut = y(2500);
-  s += '<line x1="' + pL + '" y1="' + yCut + '" x2="' + (W - pR) + '" y2="' + yCut + '" stroke="var(--bad)" stroke-dasharray="4 3" opacity="0.65" />';
-  s += '<text x="' + (W - pR) + '" y="' + (yCut - 4) + '" fill="var(--bad)" font-size="9" font-family="var(--mono)" text-anchor="end">2.5s live ceiling</text>';
+  const yCut = y(2000);
+  s += '<line x1="' + pL + '" y1="' + yCut + '" x2="' + (W - pR) + '" y2="' + yCut + '" stroke="var(--muted)" stroke-dasharray="4 3" opacity="0.65" />';
+  s += '<text x="' + (W - pR) + '" y="' + (yCut - 4) + '" fill="var(--muted)" font-size="9" font-family="var(--mono)" text-anchor="end">2.0s DQ ceiling</text>';
   tiers.forEach((lbl, i) => {
     s += '<text x="' + x(i) + '" y="' + (H - pB + 16) + '" fill="var(--muted)" font-size="10" text-anchor="middle">' + lbl + '</text>';
   });
   picked.forEach(m => {
-    s += '<path d="' + m.lenP50.map((ms, i) => (i === 0 ? 'M' : 'L') + x(i) + ',' + y(ms)).join(' ') + '" fill="none" stroke="' + m.color + '" stroke-width="2.2" />';
+    const baseStroke = m.dq ? 'var(--ink-bar-2)' : 'var(--ink-soft)';
+    const baseOp = m.dq ? '0.45' : '0.75';
+    s += '<path class="series-line" data-id="' + m.id + '" data-color="' + m.color + '" data-base="' + baseStroke + '" d="' + m.lenP50.map((ms, i) => (i === 0 ? 'M' : 'L') + x(i) + ',' + y(ms)).join(' ') + '" fill="none" stroke="' + baseStroke + '" stroke-width="2" opacity="' + baseOp + '"' + (m.dq ? ' stroke-dasharray="5 3"' : '') + ' />';
     m.lenP50.forEach((ms, i) => {
-      s += '<circle cx="' + x(i) + '" cy="' + y(ms) + '" r="3.8" fill="' + m.color + '" stroke="var(--surface)" stroke-width="1.5"><title>' + esc(m.label + ' ' + tiers[i] + ': ' + fmtMs(ms)) + '</title></circle>';
+      s += '<circle class="series-node" data-id="' + m.id + '" data-color="' + m.color + '" data-base="' + baseStroke + '" data-tier="' + i + '" cx="' + x(i) + '" cy="' + y(ms) + '" r="3.6" fill="' + baseStroke + '" opacity="' + baseOp + '" stroke="var(--surface)" stroke-width="1.5" />';
     });
   });
-  document.getElementById('scaling-svg').innerHTML = s;
-  document.getElementById('scaling-legend').innerHTML = picked.map(m =>
-    '<span><span class="dot" style="background:' + m.color + '"></span>' + esc(m.label) + '</span>'
+  svg.innerHTML = s;
+  legend.innerHTML = picked.map(m =>
+    '<span class="leg-item" data-id="' + m.id + '" data-color="' + m.color + '"><span class="leg-dot"></span>' + esc(m.label) + (m.dq ? ' (DQ)' : '') + '</span>'
   ).join('');
+
+  const byId = Object.fromEntries(picked.map(m => [m.id, m]));
+  function highlight(id, evt) {
+    const m = byId[id];
+    if (!m) return;
+    svg.classList.add('has-hover');
+    svg.querySelectorAll('[data-id="' + id + '"]').forEach(el => {
+      el.classList.add('is-hot');
+      if (el.tagName === 'path') { el.setAttribute('stroke', m.color); el.setAttribute('stroke-width', '3'); }
+      if (el.tagName === 'circle') { el.setAttribute('fill', m.color); el.setAttribute('r', '5'); }
+    });
+    legend.querySelectorAll('.leg-item').forEach(el => {
+      const on = el.dataset.id === id;
+      el.classList.toggle('active', on);
+      el.querySelector('.leg-dot').style.background = on ? m.color : '';
+    });
+    tip.innerHTML = '<strong style="color:' + m.color + '">' + esc(m.label) + '</strong><br/>' +
+      tiers.map((t, i) => t.split(' ')[0] + ': ' + fmtMs(m.lenP50[i])).join(' · ');
+    if (evt) {
+      const rect = card.getBoundingClientRect();
+      tip.style.left = Math.min(rect.width - 260, Math.max(12, evt.clientX - rect.left + 10)) + 'px';
+      tip.style.top = Math.max(12, evt.clientY - rect.top - 52) + 'px';
+    } else {
+      tip.style.left = '20px';
+      tip.style.top = '54px';
+    }
+    tip.style.opacity = '1';
+  }
+  function clear() {
+    svg.classList.remove('has-hover');
+    svg.querySelectorAll('.is-hot').forEach(el => {
+      el.classList.remove('is-hot');
+      if (el.tagName === 'path') { el.setAttribute('stroke', el.dataset.base); el.setAttribute('stroke-width', '2'); }
+      if (el.tagName === 'circle') { el.setAttribute('fill', el.dataset.base); el.setAttribute('r', '3.6'); }
+    });
+    legend.querySelectorAll('.leg-item').forEach(el => {
+      el.classList.remove('active');
+      el.querySelector('.leg-dot').style.background = '';
+    });
+    tip.style.opacity = '0';
+  }
+  svg.querySelectorAll('.series-line, .series-node').forEach(el => {
+    el.addEventListener('mouseenter', e => highlight(el.dataset.id, e));
+    el.addEventListener('mouseleave', clear);
+  });
+  legend.querySelectorAll('.leg-item').forEach(el => {
+    el.addEventListener('mouseenter', () => highlight(el.dataset.id));
+    el.addEventListener('mouseleave', clear);
+  });
 })();
 
-// Leaderboard with presets
-const PRESETS = {
-  balanced: [0.40, 0.35, 0.25],
-  natural:  [0.25, 0.60, 0.15],
-  fast:     [0.35, 0.20, 0.45],
-  strict:   [0.65, 0.20, 0.15],
-};
-let activePreset = 'balanced';
-function renderLeader() {
-  const [wi, wn, wl] = PRESETS[activePreset];
-  const ranked = D.models.map(m => ({
-    ...m,
-    score: Math.round((m.pass * wi + m.nat * wn + m.latSc * wl) * 10) / 10
-  })).sort((a, b) => Number(a.dq) - Number(b.dq) || b.score - a.score);
+// Balanced Official Leaderboard (40% Instruction / 35% Naturalness / 25% Latency)
+(function renderLeader() {
+  const ranked = [...D.models].sort((a, b) => Number(a.dq) - Number(b.dq) || b.comp - a.comp);
   let rankNum = 0;
   document.getElementById('leader-body').innerHTML = ranked.map(m => {
-    const rankCell = m.dq ? '<span style="color:var(--bad);font-weight:600">DQ</span>' : String(++rankNum);
-    const badge = m.dq ? '<span class="dq-pill">DQ ≥2s</span>' : (m.pareto ? '<span class="pareto-pill">Pareto</span>' : '');
+    const rankCell = m.dq ? 'DQ' : String(++rankNum);
+    const badge = m.dq ? '<span class="tag">DQ ≥2s</span>' : (m.pareto ? '<span class="tag">Pareto</span>' : '');
     return '<tr class="' + (m.dq ? 'dq-row' : '') + '">' +
       '<td class="num" style="color:var(--muted)">' + rankCell + '</td>' +
-      '<td><span class="dot" style="background:' + m.color + '"></span><strong>' + esc(m.label) + '</strong>' + badge + '</td>' +
-      '<td class="num"><strong>' + m.score.toFixed(1) + '</strong></td>' +
+      '<td><strong>' + esc(m.label) + '</strong>' + badge + '</td>' +
+      '<td class="num"><strong>' + m.comp.toFixed(1) + '</strong></td>' +
       '<td class="num">' + m.pass.toFixed(1) + '%</td>' +
-      '<td class="num"><strong>' + m.nat.toFixed(1) + '</strong></td>' +
+      '<td class="num">' + m.nat.toFixed(1) + '</td>' +
       '<td class="num">' + m.win + '%</td>' +
       '<td class="num">' + fmtMs(m.p50) + '</td>' +
       '<td class="num">' + fmtMs(m.p95) + '</td>' +
       '<td class="num">' + fmtUsd(m.cost) + '</td>' +
     '</tr>';
   }).join('');
-}
-document.querySelectorAll('#preset-bar button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    activePreset = btn.dataset.preset;
-    document.querySelectorAll('#preset-bar button').forEach(b => b.classList.toggle('active', b === btn));
-    renderLeader();
-  });
-});
-renderLeader();
+})();
 
-// 9-Language Matrix
-function heatBg(v) {
-  if (v >= 85) return 'background:color-mix(in srgb, var(--good) 20%, transparent);color:var(--good)';
-  if (v >= 72) return 'background:color-mix(in srgb, var(--accent) 16%, transparent);color:var(--accent)';
-  if (v >= 60) return 'background:color-mix(in srgb, var(--warn) 18%, transparent);color:var(--warn)';
-  return 'background:color-mix(in srgb, var(--bad) 18%, transparent);color:var(--bad)';
+// 9-Language Matrix (muted monochrome intensity)
+function heatMono(v) {
+  if (v >= 85) return 'background:color-mix(in srgb, var(--text) 14%, transparent);color:var(--text);font-weight:700';
+  if (v >= 72) return 'background:color-mix(in srgb, var(--text) 7%, transparent);color:var(--text);font-weight:500';
+  if (v >= 60) return 'background:transparent;color:var(--muted);font-weight:400';
+  return 'background:transparent;color:var(--muted);opacity:0.65;font-weight:400';
 }
 document.getElementById('lang-matrix').innerHTML =
   '<thead><tr><th>Model</th><th class="num">Avg</th>' + D.languages.map(l => '<th style="text-align:center">' + l.code.toUpperCase() + '</th>').join('') + '</tr></thead>' +
   '<tbody>' + byNatAll.map(m =>
-    '<tr class="' + (m.dq ? 'dq-row' : '') + '"><td><span class="dot" style="background:' + m.color + '"></span>' + esc(m.label) + (m.dq ? '<span class="dq-pill">DQ ≥2s</span>' : '') + '</td><td class="num"><strong>' + m.nat.toFixed(1) + '</strong></td>' +
+    '<tr class="' + (m.dq ? 'dq-row' : '') + '"><td>' + esc(m.label) + (m.dq ? '<span class="tag">DQ ≥2s</span>' : '') + '</td><td class="num"><strong>' + m.nat.toFixed(1) + '</strong></td>' +
     D.languages.map(l => {
       const v = m.langs[l.code];
-      return v == null ? '<td class="num">—</td>' : '<td><div class="heat" style="' + heatBg(v) + '">' + Math.round(v) + '</div></td>';
+      return v == null ? '<td class="num">—</td>' : '<td><div class="heat" style="' + heatMono(v) + '">' + Math.round(v) + '</div></td>';
     }).join('') + '</tr>'
   ).join('') + '</tbody>';
 

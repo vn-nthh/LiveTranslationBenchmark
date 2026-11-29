@@ -90,9 +90,7 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
       ...l,
       caseCount: entries[0]?.count ?? 0,
       overallSota: entries[0] ?? null,
-      overallRunnerUp: entries[1] ?? null,
       fastSota: fast[0] ?? null,
-      fastRunnerUp: fast[1] ?? null,
     };
   });
 
@@ -121,10 +119,10 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
     --border: #e4e4e7;
     --text: #09090b;
     --muted: #71717a;
-    --accent: #0284c7;
-    --good: #059669;
-    --warn: #d97706;
-    --bad: #dc2626;
+    --ink-soft: #52525b;
+    --ink-bar: #3f3f46;
+    --ink-bar-2: #a1a1aa;
+    --dq-tint: rgba(24, 24, 27, 0.04);
     --radius: 12px;
     --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -136,11 +134,11 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
       --subtle: #18181c;
       --border: #27272a;
       --text: #fafafa;
-      --muted: #a1a1aa;
-      --accent: #38bdf8;
-      --good: #34d399;
-      --warn: #fbbf24;
-      --bad: #f87171;
+      --muted: #8e8e98;
+      --ink-soft: #a1a1aa;
+      --ink-bar: #d4d4d8;
+      --ink-bar-2: #52525b;
+      --dq-tint: rgba(255, 255, 255, 0.03);
     }
   }
   * { box-sizing: border-box; }
@@ -153,13 +151,13 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
     -webkit-font-smoothing: antialiased;
   }
   .container { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; }
-  header { margin-bottom: 40px; }
+  header { margin-bottom: 36px; }
   .eyebrow {
     font-family: var(--mono);
     font-size: 11.5px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--muted);
     font-weight: 600;
     margin-bottom: 10px;
   }
@@ -173,19 +171,15 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
   .lead {
     margin: 0;
     max-width: 720px;
-    font-size: 15.5px;
+    font-size: 15px;
     color: var(--muted);
   }
-  .meta-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-  }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .meta-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .chip {
     font-family: var(--mono);
-    font-size: 12px;
-    padding: 5px 11px;
+    font-size: 11.5px;
+    padding: 4px 10px;
     border-radius: 999px;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -196,30 +190,30 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
   .spotlights {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-    margin-bottom: 44px;
+    gap: 12px;
+    margin-bottom: 42px;
   }
   .spot {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 18px 20px;
+    padding: 16px 18px;
   }
-  .spot-k { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
-  .spot-v { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; }
-  .spot-s { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .spot-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  .spot-v { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; }
+  .spot-s { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 4px; }
 
-  section { margin-bottom: 48px; }
+  section { margin-bottom: 44px; }
   .sec-head {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
-  h2 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -0.02em; }
-  .sec-sub { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+  h2 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; }
+  .sec-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
 
   .seg {
     display: inline-flex;
@@ -250,32 +244,27 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
   .sota-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 14px;
+    gap: 12px;
   }
   .lang-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px 18px;
+    padding: 15px 17px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
   }
-  .lang-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .lang-name { font-size: 15px; font-weight: 650; }
-  .lang-native { font-size: 12.5px; color: var(--muted); margin-left: 6px; font-weight: 400; }
+  .lang-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .lang-name { font-size: 14.5px; font-weight: 650; }
+  .lang-native { font-size: 12px; color: var(--muted); margin-left: 6px; font-weight: 400; }
   .lang-cases { font-family: var(--mono); font-size: 11px; color: var(--muted); }
   .sota-row { display: flex; flex-direction: column; gap: 4px; }
   .sota-tag {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--muted);
     font-family: var(--mono);
   }
@@ -284,25 +273,13 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
   }
-  .sota-score { font-family: var(--mono); font-size: 13px; font-weight: 700; }
-  .bar-track {
-    height: 6px;
-    border-radius: 999px;
-    background: var(--subtle);
-    overflow: hidden;
-  }
-  .bar-fill { height: 100%; border-radius: 999px; }
-  .dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 7px;
-    vertical-align: middle;
-  }
+  .sota-score { font-family: var(--mono); font-size: 12.5px; font-weight: 700; }
+  .bar-track { height: 5px; border-radius: 999px; background: var(--subtle); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--ink-bar); }
+  .bar-fill.secondary { background: var(--ink-bar-2); }
 
   .charts-2 {
     display: grid;
@@ -314,18 +291,58 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 20px;
+    position: relative;
   }
-  .card-title { font-size: 15px; font-weight: 650; margin: 0 0 3px; }
-  .card-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
-  svg { width: 100%; height: auto; display: block; }
+  .card-title { font-size: 14.5px; font-weight: 650; margin: 0 0 3px; }
+  .card-sub { font-size: 12px; color: var(--muted); margin: 0 0 14px; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
   .legend {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 14px;
     margin-top: 12px;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
   }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+  }
+  .leg-item:hover, .leg-item.active { color: var(--text); background: var(--subtle); }
+  .leg-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: background 0.15s;
+  }
+  .chart-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    font-family: var(--mono);
+    color: var(--text);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transition: opacity 0.12s;
+    z-index: 10;
+    white-space: nowrap;
+  }
+
+  /* Chart hover highlighting: muted by default, color revealed on hover */
+  .series-node, .series-line { transition: opacity 0.15s, stroke 0.15s, fill 0.15s; cursor: pointer; }
+  svg.has-hover .series-node:not(.is-hot),
+  svg.has-hover .series-line:not(.is-hot) { opacity: 0.18 !important; }
+  svg.has-hover .series-label:not(.is-hot) { opacity: 0.2 !important; }
 
   .scroll-x { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -339,35 +356,25 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
   }
   tr:last-child td { border-bottom: none; }
   .num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    margin-left: 6px;
+  }
+  tr.dq-row td { opacity: 0.45; }
   .heat {
     text-align: center;
     font-family: var(--mono);
     font-size: 12px;
-    font-weight: 600;
     border-radius: 6px;
     padding: 5px 4px;
   }
-  .pareto-pill {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 600;
-    padding: 1px 6px;
-    border-radius: 999px;
-    color: var(--good);
-    background: color-mix(in srgb, var(--good) 14%, transparent);
-    margin-left: 6px;
-  }
-  .dq-pill {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 600;
-    padding: 1px 6px;
-    border-radius: 999px;
-    color: var(--bad);
-    background: color-mix(in srgb, var(--bad) 14%, transparent);
-    margin-left: 6px;
-  }
-  tr.dq-row td { opacity: 0.52; }
 
   .method-grid {
     display: grid;
@@ -377,8 +384,8 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
   .method-grid h3 { margin: 0 0 6px; font-size: 14px; font-weight: 650; }
   .method-grid p { margin: 0; font-size: 13px; color: var(--muted); }
   footer {
-    margin-top: 40px;
-    padding-top: 20px;
+    margin-top: 36px;
+    padding-top: 18px;
     border-top: 1px solid var(--border);
     display: flex;
     flex-wrap: wrap;
@@ -396,8 +403,9 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
     <div class="eyebrow">LiveTranslationBenchmark · v2.0</div>
     <h1>Real-Time Speech Translation Benchmark</h1>
     <p class="lead">
-      Evaluating how well LLMs translate live speech captions across <strong>instruction discipline</strong>,
-      <strong>native-speaker naturalness</strong>, and <strong>live-caption latency</strong> across 9 East &amp; Southeast Asian VTuber core languages.
+      Measuring live caption models on <strong>Instruction Hold (40%)</strong>,
+      <strong>Native Naturalness (35%)</strong>, and <strong>Live Latency (25%)</strong> across 9 VTuber core languages.
+      Models with median latency <strong>p50 &ge; 2.0s</strong> are disqualified.
     </p>
     <div class="meta-strip" id="meta-strip"></div>
   </header>
@@ -408,12 +416,12 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
     <div class="sec-head">
       <div>
         <h2>SOTA Model by Language</h2>
-        <div class="sec-sub">Eligible live models only (<strong>p50 &lt; 2.0s</strong>; models &ge; 2.0s are DQ&rsquo;d). Compare Quality SOTA vs. Fast Live SOTA (&le; 1.5s).</div>
+        <div class="sec-sub">Eligible live models only (p50 &lt; 2.0s). Compare Quality SOTA (&lt; 2.0s) vs. Fast Live SOTA (&le; 1.5s).</div>
       </div>
       <div class="seg" id="sota-mode">
         <button data-mode="both" class="active">Both</button>
         <button data-mode="overall">Quality SOTA</button>
-        <button data-mode="fast">Fast Live SOTA (&le;1.5s)</button>
+        <button data-mode="fast">Fast Live (&le;1.5s)</button>
       </div>
     </div>
     <div class="sota-grid" id="sota-grid"></div>
@@ -423,20 +431,22 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
     <div class="sec-head">
       <div>
         <h2>Naturalness, Latency &amp; Length Scaling</h2>
-        <div class="sec-sub">Where each model sits on the speed-vs-naturalness frontier and how latency scales from 1-word reactions to 115-word run-ons.</div>
+        <div class="sec-sub">Hover any point, line, or legend entry to highlight its color and exact metrics.</div>
       </div>
     </div>
     <div class="charts-2">
-      <div class="card">
+      <div class="card" id="frontier-card">
         <div class="card-title">Native Naturalness vs. Median Latency (p50)</div>
-        <div class="card-sub">Upper-left is ideal. Dashed line connects the Pareto frontier.</div>
+        <div class="card-sub">Upper-left is ideal. Dashed line = eligible Pareto frontier; right of 2.0s = DQ.</div>
         <svg id="frontier-svg" viewBox="0 0 540 280"></svg>
+        <div class="chart-tip" id="frontier-tip"></div>
       </div>
-      <div class="card">
+      <div class="card" id="scaling-card">
         <div class="card-title">Latency Scaling: Micro &rarr; 115-Word Run-On</div>
-        <div class="card-sub">Median latency (p50) across 4 sentence-length tiers (key contenders).</div>
+        <div class="card-sub">Median latency (p50) across 4 sentence-length tiers. Hover to inspect.</div>
         <svg id="scaling-svg" viewBox="0 0 540 280"></svg>
         <div class="legend" id="scaling-legend"></div>
+        <div class="chart-tip" id="scaling-tip"></div>
       </div>
     </div>
   </section>
@@ -444,14 +454,8 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
   <section>
     <div class="sec-head">
       <div>
-        <h2>Overall Leaderboard</h2>
-        <div class="sec-sub">Switch scoring priority preset to see rankings for your deployment constraints.</div>
-      </div>
-      <div class="seg" id="preset-bar">
-        <button data-preset="balanced" class="active">Balanced Live (40/35/25)</button>
-        <button data-preset="natural" >Max Naturalness (25/60/15)</button>
-        <button data-preset="fast">Low Latency (35/20/45)</button>
-        <button data-preset="strict">Instruction Strict (65/20/15)</button>
+        <h2>Benchmark Leaderboard</h2>
+        <div class="sec-sub">Official score: 40% Instruction Hold + 35% Native Naturalness + 25% Live Latency. Models &ge; 2.0s p50 are DQ&rsquo;d.</div>
       </div>
     </div>
     <div class="card">
@@ -503,18 +507,18 @@ export function generateShowcaseHtml(report: BenchmarkRunReport): string {
       </div>
       <div class="card">
         <h3>2. Blind Native Naturalness Panel</h3>
-        <p>Deduplicated, anonymized candidates judged side-by-side in independent shuffled order by two frontier families (Claude Sonnet 5.5 + Gemini 4 Neon). Weighted: 40% Idiomaticity, 25% Flow, 20% Tone, 15% Fidelity. Fatal failures capped at 0.</p>
+        <p>Deduplicated, anonymized candidates judged side-by-side in independent shuffled order by Claude Sonnet 5.5 + Gemini 4 Neon. Weighted: 40% Idiomaticity, 25% Flow, 20% Tone, 15% Fidelity. Fatal breaks capped at 0.</p>
       </div>
       <div class="card">
         <h3>3. Live-Caption Latency SLA &amp; 2s DQ Rule</h3>
-        <p>Blends p50 (70%) and p95 tail (30%) against live-caption tiers (&le;800ms Realtime, &le;1.5s Acceptable). Any model with median latency <strong>p50 &ge; 2.0s</strong> is automatically disqualified from rankings and SOTA awards.</p>
+        <p>Blends p50 (70%) and p95 tail (30%) against live-caption tiers (&le;800ms Realtime, &le;1.5s Acceptable). Any model with median latency p50 &ge; 2.0s is automatically disqualified from rankings and SOTA awards.</p>
       </div>
     </div>
   </section>
 
   <footer>
     <span id="foot-left"></span>
-    <span>LiveTranslationBenchmark · MIT / Private Snapshot</span>
+    <span>LiveTranslationBenchmark · Balanced Official Score (40/35/25)</span>
   </footer>
 </div>
 
@@ -524,9 +528,10 @@ const fmtMs = ms => ms >= 1000 ? (ms / 1000).toFixed(2) + 's' : Math.round(ms) +
 const fmtUsd = v => '$' + v.toFixed(3);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// Meta strip
 const eligibleModels = D.models.filter(m => !m.dq);
 const dqModels = D.models.filter(m => m.dq);
+
+// Meta strip
 document.getElementById('meta-strip').innerHTML = [
   '<strong>' + eligibleModels.length + '</strong> eligible · <strong>' + dqModels.length + '</strong> DQ (&ge;2.0s)',
   '<strong>' + D.caseCount + '</strong> hard cases (' + D.totalCalls.toLocaleString() + ' calls)',
@@ -534,35 +539,39 @@ document.getElementById('meta-strip').innerHTML = [
   D.agreement ? 'Judge agreement <strong>r = ' + D.agreement.pearsonR + '</strong>' : null,
 ].filter(Boolean).map(t => '<span class="chip">' + t + '</span>').join('');
 
-// Spotlights (eligible models only)
+// Spotlights (eligible only)
 const byComp = [...eligibleModels].sort((a, b) => b.comp - a.comp);
 const byNat = [...eligibleModels].sort((a, b) => b.nat - a.nat);
 const byNatAll = [...D.models].sort((a, b) => b.nat - a.nat);
 const fastest = [...eligibleModels].sort((a, b) => a.p50 - b.p50)[0];
 const cheapestGood = [...eligibleModels].filter(m => m.pass >= 98).sort((a, b) => a.cost - b.cost)[0];
 document.getElementById('spotlights').innerHTML = [
-  { k: 'Overall Live Champion', v: byComp[0].label, s: byComp[0].comp.toFixed(1) + ' score · ' + byComp[0].pass.toFixed(0) + '% pass · ' + fmtMs(byComp[0].p50) + ' p50 · ' + fmtUsd(byComp[0].cost) + '/1K' },
+  { k: 'Overall Champion', v: byComp[0].label, s: byComp[0].comp.toFixed(1) + ' score · ' + byComp[0].pass.toFixed(0) + '% pass · ' + fmtMs(byComp[0].p50) + ' p50' },
   { k: 'Eligible Naturalness SOTA', v: byNat[0].label, s: byNat[0].nat.toFixed(1) + '/100 naturalness · ' + byNat[0].pass.toFixed(0) + '% pass · ' + fmtMs(byNat[0].p50) + ' p50' },
-  { k: 'Best Value (≥98% Pass)', v: cheapestGood.label, s: fmtUsd(cheapestGood.cost) + '/1K · ' + cheapestGood.pass.toFixed(1) + '% pass · ' + cheapestGood.nat.toFixed(1) + ' nat · ' + fmtMs(cheapestGood.p50) + ' p50' },
+  { k: 'Best Value (≥98% Pass)', v: cheapestGood.label, s: fmtUsd(cheapestGood.cost) + '/1K · ' + cheapestGood.pass.toFixed(1) + '% pass · ' + fmtMs(cheapestGood.p50) + ' p50' },
   { k: 'Fastest Median Latency', v: fastest.label, s: fmtMs(fastest.p50) + ' p50 · ' + fmtMs(fastest.p95) + ' p95 · ' + fastest.pass.toFixed(1) + '% pass' },
 ].map(c => '<div class="spot"><div class="spot-k">' + esc(c.k) + '</div><div class="spot-v">' + esc(c.v) + '</div><div class="spot-s">' + esc(c.s) + '</div></div>').join('');
 
-// SOTA by Language
+// SOTA by Language (muted monochrome bars)
 let sotaMode = 'both';
 function renderSota() {
   document.getElementById('sota-grid').innerHTML = D.langSota.map(l => {
     const ov = l.overallSota;
     const fa = l.fastSota;
-    const row = (tag, item, extra) => !item ? '' :
+    const same = ov && fa && ov.id === fa.id;
+    const row = (tag, item, extra, isSecondary) => !item ? '' :
       '<div class="sota-row">' +
         '<div class="sota-tag"><span>' + tag + '</span><span>' + extra + '</span></div>' +
-        '<div class="sota-model"><span><span class="dot" style="background:' + item.color + '"></span>' + esc(item.label) + '</span><span class="sota-score">' + item.score.toFixed(1) + '</span></div>' +
-        '<div class="bar-track"><div class="bar-fill" style="width:' + Math.min(100, item.score) + '%;background:' + item.color + '"></div></div>' +
+        '<div class="sota-model"><span>' + esc(item.label) + '</span><span class="sota-score">' + item.score.toFixed(1) + '</span></div>' +
+        '<div class="bar-track"><div class="bar-fill' + (isSecondary ? ' secondary' : '') + '" style="width:' + Math.min(100, item.score) + '%"></div></div>' +
       '</div>';
     return '<div class="lang-card">' +
       '<div class="lang-top"><div><span class="lang-name">' + esc(l.name) + '</span><span class="lang-native">' + esc(l.native) + '</span></div><span class="lang-cases">' + l.caseCount + ' cases</span></div>' +
-      (sotaMode !== 'fast' ? row('Quality SOTA', ov, fmtMs(ov.p50) + ' p50') : '') +
-      (sotaMode !== 'overall' ? row('Fast Live SOTA (≤1.5s)', fa, fmtMs(fa.p50) + ' p50 · ' + fmtUsd(fa.cost) + '/1K') : '') +
+      (sotaMode === 'both' && same
+        ? row('SOTA & Fast Live', ov, fmtMs(ov.p50) + ' p50 · ' + fmtUsd(ov.cost) + '/1K', false)
+        : (sotaMode !== 'fast' ? row('Quality SOTA (<2s)', ov, fmtMs(ov.p50) + ' p50', false) : '') +
+          (sotaMode !== 'overall' ? row('Fast Live (≤1.5s)', fa, fmtMs(fa.p50) + ' p50 · ' + fmtUsd(fa.cost) + '/1K', true) : '')
+      ) +
     '</div>';
   }).join('');
 }
@@ -575,55 +584,95 @@ document.querySelectorAll('#sota-mode button').forEach(btn => {
 });
 renderSota();
 
-// Chart 1: Naturalness vs Latency Frontier
+// Chart 1: Naturalness vs Latency Frontier (muted by default; reveal color on hover)
 (function renderFrontier() {
+  const svg = document.getElementById('frontier-svg');
+  const tip = document.getElementById('frontier-tip');
+  const card = document.getElementById('frontier-card');
   const W = 540, H = 280, pL = 42, pR = 20, pT = 18, pB = 34, maxX = 3200, minY = 48, maxY = 94;
   const x = v => pL + (Math.min(v, maxX) / maxX) * (W - pL - pR);
   const y = v => pT + ((maxY - v) / (maxY - minY)) * (H - pT - pB);
   let s = '';
-  // Shaded DQ zone for p50 >= 2000ms
-  s += '<rect x="' + x(2000) + '" y="' + pT + '" width="' + (x(maxX) - x(2000)) + '" height="' + (H - pT - pB) + '" fill="var(--bad)" opacity="0.06" />';
-  s += '<line x1="' + x(2000) + '" y1="' + pT + '" x2="' + x(2000) + '" y2="' + (H - pB) + '" stroke="var(--bad)" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.8" />';
-  s += '<text x="' + (x(2000) + 6) + '" y="' + (H - pB - 6) + '" fill="var(--bad)" font-size="9" font-family="var(--mono)">DQ zone (≥2.0s)</text>';
+  s += '<rect x="' + x(2000) + '" y="' + pT + '" width="' + (x(maxX) - x(2000)) + '" height="' + (H - pT - pB) + '" fill="var(--dq-tint)" />';
+  s += '<line x1="' + x(2000) + '" y1="' + pT + '" x2="' + x(2000) + '" y2="' + (H - pB) + '" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.65" />';
+  s += '<text x="' + (x(2000) + 6) + '" y="' + (H - pB - 6) + '" fill="var(--muted)" font-size="9" font-family="var(--mono)">DQ cutoff (≥2.0s)</text>';
   [50, 60, 70, 80, 90].forEach(n => {
     const yy = y(n);
     s += '<line x1="' + pL + '" y1="' + yy + '" x2="' + (W - pR) + '" y2="' + yy + '" stroke="var(--border)" stroke-width="1" />';
     s += '<text x="' + (pL - 6) + '" y="' + (yy + 3) + '" fill="var(--muted)" font-size="9.5" font-family="var(--mono)" text-anchor="end">' + n + '</text>';
   });
   [0, 500, 1000, 1500, 2000, 2500, 3000].forEach(ms => {
-    const xx = x(ms);
-    s += '<text x="' + xx + '" y="' + (H - pB + 15) + '" fill="var(--muted)" font-size="9.5" font-family="var(--mono)" text-anchor="middle">' + fmtMs(ms) + '</text>';
+    s += '<text x="' + x(ms) + '" y="' + (H - pB + 15) + '" fill="var(--muted)" font-size="9.5" font-family="var(--mono)" text-anchor="middle">' + fmtMs(ms) + '</text>';
   });
   const natPareto = eligibleModels.filter(m => !eligibleModels.some(o => o.id !== m.id && o.nat >= m.nat && o.p50 <= m.p50 && (o.nat > m.nat || o.p50 < m.p50))).sort((a, b) => a.p50 - b.p50);
   if (natPareto.length >= 2) {
-    s += '<path d="' + natPareto.map((m, i) => (i === 0 ? 'M' : 'L') + x(m.p50) + ',' + y(m.nat)).join(' ') + '" fill="none" stroke="var(--good)" stroke-width="1.5" stroke-dasharray="4 3" />';
+    s += '<path d="' + natPareto.map((m, i) => (i === 0 ? 'M' : 'L') + x(m.p50) + ',' + y(m.nat)).join(' ') + '" fill="none" stroke="var(--ink-soft)" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.65" />';
   }
   const labels = {
-    'gemini-4-hydrogen-conduit': [-114, -9, 'Gemini 4H (DQ)'],
-    'gemini-3.8-flash': [-98, -9, 'Gemini 3.8 Flash (82.2)'],
-    'gpt-6-luna-fast': [8, -9, 'Luna Fast (75.7)'],
+    'gemini-4-hydrogen-conduit': [-108, -9, 'Gemini 4H (DQ)'],
+    'gemini-3.8-flash': [-98, -9, 'Gemini 3.8 Flash'],
+    'gpt-6-luna-fast': [9, -9, 'Luna Fast'],
     'gemini-3.5-flash-lite': [-86, -8, '3.5 Flash-Lite'],
     'deepseek-v4.1-flash': [26, 15, 'DeepSeek V4.1'],
     'haiku-5.5-direct': [-68, 4, 'Haiku Direct'],
     'qwen-3.8-flash': [-54, 15, 'Qwen 3.8'],
-    'mistral-small-4': [8, -2, 'Mistral 4 (52.2)'],
+    'mistral-small-4': [9, -2, 'Mistral 4'],
   };
   D.models.forEach(m => {
     const cx = x(m.p50), cy = y(m.nat);
     const isP = natPareto.some(p => p.id === m.id);
-    const op = m.dq ? '0.45' : '1';
-    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (isP ? 5.8 : 4.2) + '" fill="' + m.color + '" opacity="' + op + '" stroke="var(--surface)" stroke-width="1.8"><title>' + esc(m.label + (m.dq ? ' [DQ ≥2s]' : '') + ': ' + m.nat + ' naturalness, ' + fmtMs(m.p50) + ' p50') + '</title></circle>';
+    const baseFill = m.dq ? 'var(--ink-bar-2)' : isP ? 'var(--text)' : 'var(--ink-soft)';
+    const baseOp = m.dq ? '0.4' : isP ? '0.95' : '0.7';
     if (labels[m.id]) {
       const [dx, dy, txt] = labels[m.id];
-      s += '<text x="' + (cx + dx) + '" y="' + (cy + dy) + '" fill="' + (m.dq ? 'var(--bad)' : isP ? 'var(--text)' : 'var(--muted)') + '" opacity="' + (m.dq ? '0.75' : '1') + '" font-size="9" font-weight="' + (isP ? '600' : '400') + '" font-family="var(--mono)">' + txt + '</text>';
+      s += '<text class="series-label" data-id="' + m.id + '" x="' + (cx + dx) + '" y="' + (cy + dy) + '" fill="' + (isP ? 'var(--text)' : 'var(--muted)') + '" opacity="' + (m.dq ? '0.55' : '0.9') + '" font-size="9" font-weight="' + (isP ? '600' : '400') + '" font-family="var(--mono)">' + txt + '</text>';
     }
+    s += '<circle class="series-node" data-id="' + m.id + '" data-color="' + m.color + '" data-base-fill="' + baseFill + '" cx="' + cx + '" cy="' + cy + '" r="' + (isP ? 5.8 : 4.5) + '" fill="' + baseFill + '" opacity="' + baseOp + '" stroke="var(--surface)" stroke-width="1.8" />';
   });
   s += '<text x="' + ((pL + W - pR) / 2) + '" y="' + (H - 4) + '" fill="var(--muted)" font-size="10" text-anchor="middle">Median Latency (p50)</text>';
-  document.getElementById('frontier-svg').innerHTML = s;
+  svg.innerHTML = s;
+
+  const modelMap = Object.fromEntries(D.models.map(m => [m.id, m]));
+  svg.querySelectorAll('.series-node').forEach(node => {
+    node.addEventListener('mouseenter', e => {
+      const id = node.dataset.id;
+      const m = modelMap[id];
+      svg.classList.add('has-hover');
+      node.classList.add('is-hot');
+      node.setAttribute('fill', node.dataset.color);
+      node.setAttribute('r', '7.5');
+      const lbl = svg.querySelector('.series-label[data-id="' + id + '"]');
+      if (lbl) { lbl.classList.add('is-hot'); lbl.setAttribute('fill', node.dataset.color); }
+      tip.innerHTML = '<strong style="color:' + m.color + '">' + esc(m.label) + (m.dq ? ' [DQ ≥2s]' : '') + '</strong><br/>' +
+        'Score ' + m.comp.toFixed(1) + ' · Pass ' + m.pass.toFixed(1) + '% · Nat ' + m.nat.toFixed(1) + '<br/>' +
+        'p50 ' + fmtMs(m.p50) + ' · p95 ' + fmtMs(m.p95) + ' · ' + fmtUsd(m.cost) + '/1K';
+      const rect = card.getBoundingClientRect();
+      const left = Math.min(rect.width - 230, Math.max(12, e.clientX - rect.left + 12));
+      const top = Math.max(12, e.clientY - rect.top - 58);
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+      tip.style.opacity = '1';
+    });
+    node.addEventListener('mouseleave', () => {
+      const id = node.dataset.id;
+      svg.classList.remove('has-hover');
+      node.classList.remove('is-hot');
+      node.setAttribute('fill', node.dataset.baseFill);
+      const isP = natPareto.some(p => p.id === id);
+      node.setAttribute('r', isP ? '5.8' : '4.5');
+      const lbl = svg.querySelector('.series-label[data-id="' + id + '"]');
+      if (lbl) { lbl.classList.remove('is-hot'); lbl.setAttribute('fill', isP ? 'var(--text)' : 'var(--muted)'); }
+      tip.style.opacity = '0';
+    });
+  });
 })();
 
-// Chart 2: Latency Scaling across Length Tiers (6 representative contenders)
+// Chart 2: Latency Scaling across Length Tiers (muted by default; reveal color on hover)
 (function renderScaling() {
+  const svg = document.getElementById('scaling-svg');
+  const legend = document.getElementById('scaling-legend');
+  const tip = document.getElementById('scaling-tip');
+  const card = document.getElementById('scaling-card');
   const pickIds = ['gpt-6-luna-fast', 'gemini-3.5-flash-lite', 'deepseek-v4.1-flash', 'haiku-5.5-direct', 'gemini-3.8-flash', 'gemini-4-hydrogen-conduit'];
   const picked = pickIds.map(id => D.models.find(m => m.id === id)).filter(Boolean);
   const tiers = ['Micro (≤12c)', 'Short', 'Medium', 'Long (100w)'];
@@ -636,78 +685,110 @@ renderSota();
     s += '<line x1="' + pL + '" y1="' + yy + '" x2="' + (W - pR) + '" y2="' + yy + '" stroke="var(--border)" stroke-width="1" />';
     s += '<text x="' + (pL - 6) + '" y="' + (yy + 3) + '" fill="var(--muted)" font-size="9.5" font-family="var(--mono)" text-anchor="end">' + fmtMs(ms) + '</text>';
   });
-  const yCut = y(2500);
-  s += '<line x1="' + pL + '" y1="' + yCut + '" x2="' + (W - pR) + '" y2="' + yCut + '" stroke="var(--bad)" stroke-dasharray="4 3" opacity="0.65" />';
-  s += '<text x="' + (W - pR) + '" y="' + (yCut - 4) + '" fill="var(--bad)" font-size="9" font-family="var(--mono)" text-anchor="end">2.5s live ceiling</text>';
+  const yCut = y(2000);
+  s += '<line x1="' + pL + '" y1="' + yCut + '" x2="' + (W - pR) + '" y2="' + yCut + '" stroke="var(--muted)" stroke-dasharray="4 3" opacity="0.65" />';
+  s += '<text x="' + (W - pR) + '" y="' + (yCut - 4) + '" fill="var(--muted)" font-size="9" font-family="var(--mono)" text-anchor="end">2.0s DQ ceiling</text>';
   tiers.forEach((lbl, i) => {
     s += '<text x="' + x(i) + '" y="' + (H - pB + 16) + '" fill="var(--muted)" font-size="10" text-anchor="middle">' + lbl + '</text>';
   });
   picked.forEach(m => {
-    s += '<path d="' + m.lenP50.map((ms, i) => (i === 0 ? 'M' : 'L') + x(i) + ',' + y(ms)).join(' ') + '" fill="none" stroke="' + m.color + '" stroke-width="2.2" />';
+    const baseStroke = m.dq ? 'var(--ink-bar-2)' : 'var(--ink-soft)';
+    const baseOp = m.dq ? '0.45' : '0.75';
+    s += '<path class="series-line" data-id="' + m.id + '" data-color="' + m.color + '" data-base="' + baseStroke + '" d="' + m.lenP50.map((ms, i) => (i === 0 ? 'M' : 'L') + x(i) + ',' + y(ms)).join(' ') + '" fill="none" stroke="' + baseStroke + '" stroke-width="2" opacity="' + baseOp + '"' + (m.dq ? ' stroke-dasharray="5 3"' : '') + ' />';
     m.lenP50.forEach((ms, i) => {
-      s += '<circle cx="' + x(i) + '" cy="' + y(ms) + '" r="3.8" fill="' + m.color + '" stroke="var(--surface)" stroke-width="1.5"><title>' + esc(m.label + ' ' + tiers[i] + ': ' + fmtMs(ms)) + '</title></circle>';
+      s += '<circle class="series-node" data-id="' + m.id + '" data-color="' + m.color + '" data-base="' + baseStroke + '" data-tier="' + i + '" cx="' + x(i) + '" cy="' + y(ms) + '" r="3.6" fill="' + baseStroke + '" opacity="' + baseOp + '" stroke="var(--surface)" stroke-width="1.5" />';
     });
   });
-  document.getElementById('scaling-svg').innerHTML = s;
-  document.getElementById('scaling-legend').innerHTML = picked.map(m =>
-    '<span><span class="dot" style="background:' + m.color + '"></span>' + esc(m.label) + '</span>'
+  svg.innerHTML = s;
+  legend.innerHTML = picked.map(m =>
+    '<span class="leg-item" data-id="' + m.id + '" data-color="' + m.color + '"><span class="leg-dot"></span>' + esc(m.label) + (m.dq ? ' (DQ)' : '') + '</span>'
   ).join('');
+
+  const byId = Object.fromEntries(picked.map(m => [m.id, m]));
+  function highlight(id, evt) {
+    const m = byId[id];
+    if (!m) return;
+    svg.classList.add('has-hover');
+    svg.querySelectorAll('[data-id="' + id + '"]').forEach(el => {
+      el.classList.add('is-hot');
+      if (el.tagName === 'path') { el.setAttribute('stroke', m.color); el.setAttribute('stroke-width', '3'); }
+      if (el.tagName === 'circle') { el.setAttribute('fill', m.color); el.setAttribute('r', '5'); }
+    });
+    legend.querySelectorAll('.leg-item').forEach(el => {
+      const on = el.dataset.id === id;
+      el.classList.toggle('active', on);
+      el.querySelector('.leg-dot').style.background = on ? m.color : '';
+    });
+    tip.innerHTML = '<strong style="color:' + m.color + '">' + esc(m.label) + '</strong><br/>' +
+      tiers.map((t, i) => t.split(' ')[0] + ': ' + fmtMs(m.lenP50[i])).join(' · ');
+    if (evt) {
+      const rect = card.getBoundingClientRect();
+      tip.style.left = Math.min(rect.width - 260, Math.max(12, evt.clientX - rect.left + 10)) + 'px';
+      tip.style.top = Math.max(12, evt.clientY - rect.top - 52) + 'px';
+    } else {
+      tip.style.left = '20px';
+      tip.style.top = '54px';
+    }
+    tip.style.opacity = '1';
+  }
+  function clear() {
+    svg.classList.remove('has-hover');
+    svg.querySelectorAll('.is-hot').forEach(el => {
+      el.classList.remove('is-hot');
+      if (el.tagName === 'path') { el.setAttribute('stroke', el.dataset.base); el.setAttribute('stroke-width', '2'); }
+      if (el.tagName === 'circle') { el.setAttribute('fill', el.dataset.base); el.setAttribute('r', '3.6'); }
+    });
+    legend.querySelectorAll('.leg-item').forEach(el => {
+      el.classList.remove('active');
+      el.querySelector('.leg-dot').style.background = '';
+    });
+    tip.style.opacity = '0';
+  }
+  svg.querySelectorAll('.series-line, .series-node').forEach(el => {
+    el.addEventListener('mouseenter', e => highlight(el.dataset.id, e));
+    el.addEventListener('mouseleave', clear);
+  });
+  legend.querySelectorAll('.leg-item').forEach(el => {
+    el.addEventListener('mouseenter', () => highlight(el.dataset.id));
+    el.addEventListener('mouseleave', clear);
+  });
 })();
 
-// Leaderboard with presets
-const PRESETS = {
-  balanced: [0.40, 0.35, 0.25],
-  natural:  [0.25, 0.60, 0.15],
-  fast:     [0.35, 0.20, 0.45],
-  strict:   [0.65, 0.20, 0.15],
-};
-let activePreset = 'balanced';
-function renderLeader() {
-  const [wi, wn, wl] = PRESETS[activePreset];
-  const ranked = D.models.map(m => ({
-    ...m,
-    score: Math.round((m.pass * wi + m.nat * wn + m.latSc * wl) * 10) / 10
-  })).sort((a, b) => Number(a.dq) - Number(b.dq) || b.score - a.score);
+// Balanced Official Leaderboard (40% Instruction / 35% Naturalness / 25% Latency)
+(function renderLeader() {
+  const ranked = [...D.models].sort((a, b) => Number(a.dq) - Number(b.dq) || b.comp - a.comp);
   let rankNum = 0;
   document.getElementById('leader-body').innerHTML = ranked.map(m => {
-    const rankCell = m.dq ? '<span style="color:var(--bad);font-weight:600">DQ</span>' : String(++rankNum);
-    const badge = m.dq ? '<span class="dq-pill">DQ ≥2s</span>' : (m.pareto ? '<span class="pareto-pill">Pareto</span>' : '');
+    const rankCell = m.dq ? 'DQ' : String(++rankNum);
+    const badge = m.dq ? '<span class="tag">DQ ≥2s</span>' : (m.pareto ? '<span class="tag">Pareto</span>' : '');
     return '<tr class="' + (m.dq ? 'dq-row' : '') + '">' +
       '<td class="num" style="color:var(--muted)">' + rankCell + '</td>' +
-      '<td><span class="dot" style="background:' + m.color + '"></span><strong>' + esc(m.label) + '</strong>' + badge + '</td>' +
-      '<td class="num"><strong>' + m.score.toFixed(1) + '</strong></td>' +
+      '<td><strong>' + esc(m.label) + '</strong>' + badge + '</td>' +
+      '<td class="num"><strong>' + m.comp.toFixed(1) + '</strong></td>' +
       '<td class="num">' + m.pass.toFixed(1) + '%</td>' +
-      '<td class="num"><strong>' + m.nat.toFixed(1) + '</strong></td>' +
+      '<td class="num">' + m.nat.toFixed(1) + '</td>' +
       '<td class="num">' + m.win + '%</td>' +
       '<td class="num">' + fmtMs(m.p50) + '</td>' +
       '<td class="num">' + fmtMs(m.p95) + '</td>' +
       '<td class="num">' + fmtUsd(m.cost) + '</td>' +
     '</tr>';
   }).join('');
-}
-document.querySelectorAll('#preset-bar button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    activePreset = btn.dataset.preset;
-    document.querySelectorAll('#preset-bar button').forEach(b => b.classList.toggle('active', b === btn));
-    renderLeader();
-  });
-});
-renderLeader();
+})();
 
-// 9-Language Matrix
-function heatBg(v) {
-  if (v >= 85) return 'background:color-mix(in srgb, var(--good) 20%, transparent);color:var(--good)';
-  if (v >= 72) return 'background:color-mix(in srgb, var(--accent) 16%, transparent);color:var(--accent)';
-  if (v >= 60) return 'background:color-mix(in srgb, var(--warn) 18%, transparent);color:var(--warn)';
-  return 'background:color-mix(in srgb, var(--bad) 18%, transparent);color:var(--bad)';
+// 9-Language Matrix (muted monochrome intensity)
+function heatMono(v) {
+  if (v >= 85) return 'background:color-mix(in srgb, var(--text) 14%, transparent);color:var(--text);font-weight:700';
+  if (v >= 72) return 'background:color-mix(in srgb, var(--text) 7%, transparent);color:var(--text);font-weight:500';
+  if (v >= 60) return 'background:transparent;color:var(--muted);font-weight:400';
+  return 'background:transparent;color:var(--muted);opacity:0.65;font-weight:400';
 }
 document.getElementById('lang-matrix').innerHTML =
   '<thead><tr><th>Model</th><th class="num">Avg</th>' + D.languages.map(l => '<th style="text-align:center">' + l.code.toUpperCase() + '</th>').join('') + '</tr></thead>' +
   '<tbody>' + byNatAll.map(m =>
-    '<tr class="' + (m.dq ? 'dq-row' : '') + '"><td><span class="dot" style="background:' + m.color + '"></span>' + esc(m.label) + (m.dq ? '<span class="dq-pill">DQ ≥2s</span>' : '') + '</td><td class="num"><strong>' + m.nat.toFixed(1) + '</strong></td>' +
+    '<tr class="' + (m.dq ? 'dq-row' : '') + '"><td>' + esc(m.label) + (m.dq ? '<span class="tag">DQ ≥2s</span>' : '') + '</td><td class="num"><strong>' + m.nat.toFixed(1) + '</strong></td>' +
     D.languages.map(l => {
       const v = m.langs[l.code];
-      return v == null ? '<td class="num">—</td>' : '<td><div class="heat" style="' + heatBg(v) + '">' + Math.round(v) + '</div></td>';
+      return v == null ? '<td class="num">—</td>' : '<td><div class="heat" style="' + heatMono(v) + '">' + Math.round(v) + '</div></td>';
     }).join('') + '</tr>'
   ).join('') + '</tbody>';
 
